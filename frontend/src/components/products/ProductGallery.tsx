@@ -12,15 +12,15 @@ export default function ProductGallery({ gallery, productName }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <div className="w-full lg:w-1/2">
+    <div className="w-full lg:w-[55%]">
       <div className="relative bg-white w-full aspect-square border border-neutral-200">
         {gallery[activeIndex] ? (
           <Image
             src={gallery[activeIndex]}
             alt={`${productName} - Slide ${activeIndex + 1}`}
             fill
-            className="object-contain p-8 transition-opacity duration-300"
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-contain p-2 md:p-4 transition-opacity duration-300"
+            sizes="(max-width: 1024px) 100vw, 55vw"
             unoptimized
             priority
           />

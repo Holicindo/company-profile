@@ -55,13 +55,21 @@ export default async function ProductDetailPage({ params }: Props) {
       </div>
 
       <div className="container-wide py-12 lg:py-20">
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-24">
+        <Link
+          href={product.category?.slug ? `/products?category=${product.category.slug}` : '/products'}
+          className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500 hover:text-black transition-colors mb-8"
+        >
+          <ArrowLeft size={16} strokeWidth={1.5} />
+          Kembali ke Produk
+        </Link>
+
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
           
           {/* KIRI - Galeri Gambar (Client Component) */}
           <ProductGallery gallery={gallery} productName={product.name} />
 
           {/* KANAN - Tipografi & Spesifikasi */}
-          <div className="w-full lg:w-1/2 flex flex-col justify-start">
+          <div className="w-full lg:w-[45%] flex flex-col justify-start">
             
             {product.category && (
               <Link
@@ -115,7 +123,7 @@ export default async function ProductDetailPage({ params }: Props) {
                   <summary className="flex justify-between items-center font-medium cursor-pointer list-none py-6 text-[11px] uppercase tracking-[0.2em] hover:text-neutral-500 transition-colors outline-none">
                     <span>Technical Details</span>
                     <span className="transition duration-300 group-open:rotate-180">
-                      <svg fill="none" height="20" shape-rendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg>
+                      <svg fill="none" height="20" shapeRendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg>
                     </span>
                   </summary>
                   <div className="text-neutral-600 text-sm font-light leading-relaxed pb-8 prose-content" dangerouslySetInnerHTML={{ __html: parseHtmlContent(product.description) }} />
@@ -126,7 +134,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 <summary className="flex justify-between items-center font-medium cursor-pointer list-none py-6 text-[11px] uppercase tracking-[0.2em] hover:text-neutral-500 transition-colors outline-none">
                   <span>Services & Support</span>
                   <span className="transition duration-300 group-open:rotate-180">
-                    <svg fill="none" height="20" shape-rendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg>
+                    <svg fill="none" height="20" shapeRendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg>
                   </span>
                 </summary>
                 <div className="text-neutral-600 pb-8 flex flex-col gap-5">
