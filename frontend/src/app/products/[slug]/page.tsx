@@ -37,33 +37,33 @@ export default async function ProductDetailPage({ params }: Props) {
     <div className="min-h-screen bg-white font-sans text-neutral-900 pb-20 lg:pb-0">
 
       {/* Sticky Bottom CTA Bar - Mobile Only */}
-      <div className="fixed bottom-0 left-0 right-0 bg-black text-white px-4 py-3 shadow-[0_-4px_24px_rgba(0,0,0,0.15)] z-50 lg:hidden">
+      <div className="fixed bottom-0 left-0 right-0 bg-black text-white px-5 py-5 shadow-[0_-6px_32px_rgba(0,0,0,0.2)] z-50 lg:hidden">
         <div className="flex items-center justify-between gap-4">
-          <div>
-            <p className="text-[10px] uppercase tracking-widest text-neutral-400">Tertarik?</p>
-            <p className="text-xs font-medium mt-0.5">{product.name}</p>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium truncate">{product.name}</p>
+            <p className="text-xs text-neutral-400 mt-1">Hubungi sales kami</p>
           </div>
           <a
             href={`https://wa.me/6281111825718?text=${encodeURIComponent(waText)}`}
             target="_blank"
             rel="noreferrer"
-            className="bg-white text-black px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest hover:bg-neutral-100 transition-colors rounded-none whitespace-nowrap flex-shrink-0"
+            className="bg-white text-black px-7 py-4 text-xs font-bold uppercase tracking-wider hover:bg-neutral-100 transition-all duration-200 rounded-sm whitespace-nowrap flex-shrink-0 shadow-sm active:scale-95"
           >
             Minta Penawaran
           </a>
         </div>
       </div>
 
-      <div className="container-wide py-12 lg:py-20">
+      <div className="container-wide py-8 lg:py-20 px-5 lg:px-6">
         <Link
           href={product.category?.slug ? `/products?category=${product.category.slug}` : '/products'}
-          className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500 hover:text-black transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500 hover:text-black transition-colors mb-6 lg:mb-8"
         >
           <ArrowLeft size={16} strokeWidth={1.5} />
           Kembali ke Produk
         </Link>
 
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16">
           
           {/* KIRI - Galeri Gambar (Client Component) */}
           <ProductGallery gallery={gallery} productName={product.name} />
@@ -74,13 +74,13 @@ export default async function ProductDetailPage({ params }: Props) {
             {product.category && (
               <Link
                 href={`/products/category/${product.category.slug}`}
-                className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-400 mb-6 hover:text-black transition-colors"
+                className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-white bg-black px-3 py-1.5 mb-6 hover:bg-neutral-800 transition-colors rounded-sm w-fit"
               >
                 {product.category.name}
               </Link>
             )}
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-light text-black leading-tight mb-4 tracking-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-light text-black leading-tight mb-6 tracking-tight">
               {product.name}
             </h1>
 
@@ -98,18 +98,18 @@ export default async function ProductDetailPage({ params }: Props) {
             )}
 
             {/* CTA Buttons - Sharp & Industrial */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-16">
+            <div className="flex flex-col sm:flex-row gap-4 mb-12 lg:mb-16">
               <a
                 href={`https://wa.me/6281111825718?text=${encodeURIComponent(waText)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-3 bg-black text-white px-8 py-4 text-[11px] font-bold uppercase tracking-widest hover:bg-neutral-800 transition-colors w-full sm:w-auto rounded-none"
+                className="flex items-center justify-center gap-3 bg-black text-white px-8 py-5 text-xs font-bold uppercase tracking-wider hover:bg-neutral-800 transition-all duration-200 w-full sm:w-auto rounded-sm shadow-lg hover:shadow-xl active:scale-95"
               >
                 Minta Penawaran
               </a>
               <Link 
                 href="/contact" 
-                className="flex items-center justify-center gap-3 border border-black text-black bg-white px-8 py-4 text-[11px] font-bold uppercase tracking-widest hover:bg-neutral-50 transition-colors w-full sm:w-auto rounded-none"
+                className="flex items-center justify-center gap-3 border-2 border-black text-black bg-white px-8 py-5 text-xs font-bold uppercase tracking-wider hover:bg-neutral-50 transition-all duration-200 w-full sm:w-auto rounded-sm active:scale-95"
               >
                 <Mail size={16} strokeWidth={1.5} /> Hubungi Sales
               </Link>
@@ -120,24 +120,24 @@ export default async function ProductDetailPage({ params }: Props) {
               
               {product.description && (
                 <details className="group" open>
-                  <summary className="flex justify-between items-center font-medium cursor-pointer list-none py-6 text-[11px] uppercase tracking-[0.2em] hover:text-neutral-500 transition-colors outline-none">
+                  <summary className="flex justify-between items-center font-medium cursor-pointer list-none py-8 text-[11px] uppercase tracking-[0.2em] hover:text-neutral-500 transition-colors outline-none min-h-[48px]">
                     <span>Technical Details</span>
                     <span className="transition duration-300 group-open:rotate-180">
                       <svg fill="none" height="20" shapeRendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg>
                     </span>
                   </summary>
-                  <div className="text-neutral-600 text-sm font-light leading-relaxed pb-8 prose-content" dangerouslySetInnerHTML={{ __html: parseHtmlContent(product.description) }} />
+                  <div className="text-neutral-600 text-sm font-light leading-relaxed pb-10 prose-content" dangerouslySetInnerHTML={{ __html: parseHtmlContent(product.description) }} />
                 </details>
               )}
 
               <details className="group">
-                <summary className="flex justify-between items-center font-medium cursor-pointer list-none py-6 text-[11px] uppercase tracking-[0.2em] hover:text-neutral-500 transition-colors outline-none">
+                <summary className="flex justify-between items-center font-medium cursor-pointer list-none py-8 text-[11px] uppercase tracking-[0.2em] hover:text-neutral-500 transition-colors outline-none min-h-[48px]">
                   <span>Services & Support</span>
                   <span className="transition duration-300 group-open:rotate-180">
                     <svg fill="none" height="20" shapeRendering="geometricPrecision" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg>
                   </span>
                 </summary>
-                <div className="text-neutral-600 pb-8 flex flex-col gap-5">
+                <div className="text-neutral-600 pb-10 flex flex-col gap-5">
                   <div className="flex items-center gap-4"><ShieldCheck size={20} strokeWidth={1} className="text-neutral-400" /> <span className="uppercase text-[11px] tracking-widest">Garansi Resmi Produk Tersedia</span></div>
                   <div className="flex items-center gap-4"><Truck size={20} strokeWidth={1} className="text-neutral-400" /> <span className="uppercase text-[11px] tracking-widest">Pengiriman Ke Seluruh Indonesia</span></div>
                   <div className="flex items-center gap-4"><Wrench size={20} strokeWidth={1} className="text-neutral-400" /> <span className="uppercase text-[11px] tracking-widest">Instalasi & After-Sales Profesional</span></div>

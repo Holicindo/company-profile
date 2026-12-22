@@ -13,7 +13,7 @@ export default function ProductGallery({ gallery, productName }: Props) {
 
   return (
     <div className="w-full lg:w-[55%]">
-      <div className="relative bg-white w-full aspect-square border border-neutral-200">
+      <div className="relative bg-white w-full aspect-square lg:aspect-square border border-neutral-200 max-h-[60vh] lg:max-h-none">
         {gallery[activeIndex] ? (
           <Image
             src={gallery[activeIndex]}
