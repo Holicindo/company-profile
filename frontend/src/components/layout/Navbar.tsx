@@ -221,26 +221,26 @@ export function Navbar() {
                     {/* Parent Link */}
                     <div className="flex items-center border-t border-white/10">
                       <Link 
-                        href={link.href} 
-                        onClick={(e) => {
-                          if (hasChildren) {
-                            e.preventDefault();
-                            setMobileDropdown(isDropdownOpen ? null : link.href);
-                          } else {
-                            setOpen(false);
-                          }
-                        }}
+                        href={link.href || '#'} 
+                        onClick={() => setOpen(false)}
                         className={clsx(
                           "flex-1 px-6 py-4 text-xs font-bold uppercase tracking-widest flex items-center justify-between transition-all active:bg-white/10",
                           isActive ? "text-white bg-white/10 border-l-[3px] border-[#C9A84C] pl-5" : "text-neutral-300"
                         )}
                       >
                         <span>{link.label}</span>
-                        <div className="flex items-center gap-2">
-                          {isActive && !hasChildren && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
-                          {hasChildren && <ChevronDown size={16} strokeWidth={2} className={clsx("transition-transform text-neutral-400", isDropdownOpen && "rotate-180")} />}
-                        </div>
+                        {isActive && !hasChildren && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
                       </Link>
+                      {hasChildren && (
+                        <button
+                          type="button"
+                          aria-label={`Toggle ${link.label} submenu`}
+                          onClick={() => setMobileDropdown(isDropdownOpen ? null : (link.href || null))}
+                          className="px-5 py-4 text-neutral-400 hover:text-white active:bg-white/10 transition-colors border-l border-white/5"
+                        >
+                          <ChevronDown size={16} strokeWidth={2} className={clsx("transition-transform", isDropdownOpen && "rotate-180")} />
+                        </button>
+                      )}
                     </div>
 
                     {/* Dropdown Children */}
