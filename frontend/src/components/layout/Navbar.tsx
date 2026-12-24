@@ -83,7 +83,7 @@ export function Navbar() {
             
             {/* Logo - Left */}
             <Link href="/" className="flex items-center active:scale-95 transition-transform flex-shrink-0">
-              <Image src="/logo.png" alt="Holicindo Logo" width={135} height={40} className="object-contain brightness-0 invert" priority />
+              <Image src="/logo.png" alt="Holicindo Logo" width={135} height={40} className="object-contain logo-3d-living" priority />
             </Link>
 
             {/* Navigation - Center with flex-1 to take available space */}

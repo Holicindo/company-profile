@@ -28,15 +28,16 @@ export function ServicesView({ initialData }: ServicesViewProps) {
 
   return (
     <div className="min-h-screen bg-neutral-50 font-sans text-neutral-900">
-      {/* Hero Section */}
-      <div className="relative border-b border-white/10 text-white overflow-hidden min-h-[280px] sm:min-h-[600px] lg:min-h-[75vh] flex items-center py-10 sm:py-0">
-        {/* Background Slideshow */}
+      {/* Hero Section - 3D Glassmorphic Industrial */}
+      <div className="relative border-b border-white/10 text-white overflow-hidden min-h-[380px] sm:min-h-[600px] lg:min-h-[75vh] flex items-center py-10 sm:py-0">
+        {/* Background Slideshow with Ken Burns */}
         <div className="absolute inset-0 z-0 bg-black">
           {heroSlides.map((slide, index) => (
             <div
               key={index}
-              className="absolute inset-0 transition-opacity duration-1000"
-              style={{ opacity: index === currentSlide ? 1 : 0 }}
+              className={`absolute inset-0 transition-all duration-[2000ms] ease-out ${
+                index === currentSlide ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
+              }`}
             >
               <Image 
                 src={slide}
@@ -48,31 +49,46 @@ export function ServicesView({ initialData }: ServicesViewProps) {
               />
             </div>
           ))}
-          {/* Dark Overlay for Text Readability */}
-          <div className="absolute inset-0 bg-black/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-[#0e0705]" />
         </div>
         <div className="container-wide relative z-10">
           <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-            <div className="inline-block px-3 py-1 bg-white/10 text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-widest mb-2.5 sm:mb-6 rounded-full border border-white/20">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#C9A84C]/20 text-[#F5D778] text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] mb-3 sm:mb-6 rounded-full border border-[#C9A84C]/40">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F5D778] animate-pulse" />
               {t('LAYANAN PURNA JUAL', 'AFTER-SALES SERVICE')}
             </div>
-            <h1 className="text-2xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-2 sm:mb-6 pb-1 sm:pb-2 leading-[1.15] drop-shadow-lg text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-300 to-white">
+            <h1 className="text-2xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-2.5 sm:mb-5 pb-1 leading-[1.15] drop-shadow-lg text-transparent bg-clip-text bg-gradient-to-r from-white via-[#F5D778] to-white">
               {t('Dukungan Teknis & Servis Mesin Komersial', 'Technical Support & Commercial Machine Servicing')}
             </h1>
-            <p className="text-neutral-300 text-xs sm:text-base md:text-lg font-normal leading-relaxed max-w-2xl mx-auto">
+            <p className="text-neutral-200 text-xs sm:text-base md:text-lg font-normal leading-relaxed max-w-2xl mx-auto mb-5 sm:mb-8">
               {t(
                 'Kami memastikan peralatan dapur industrial Anda selalu beroperasi maksimal. Nikmati dukungan teknis terpadu, perawatan mesin berkala, dan jaminan purna jual eksklusif dari tim ahli Holicindo.',
                 'We ensure your industrial kitchen equipment always operates at its peak. Enjoy integrated technical support, regular machine maintenance, and exclusive after-sales guarantees from Holicindo experts.'
               )}
             </p>
+            {/* Industrial SLA Glass Pills */}
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 w-full max-w-xl pt-4 border-t border-white/15">
+              <div className="bg-black/35 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/10">
+                <p className="text-sm sm:text-xl font-bold text-[#F5D778]">24/7</p>
+                <p className="text-[9px] sm:text-[11px] text-neutral-300 uppercase tracking-wider">{t('Respon Cepat', 'Fast Response')}</p>
+              </div>
+              <div className="bg-black/35 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/10">
+                <p className="text-sm sm:text-xl font-bold text-[#F5D778]">100%</p>
+                <p className="text-[9px] sm:text-[11px] text-neutral-300 uppercase tracking-wider">{t('Part Asli', 'Original Parts')}</p>
+              </div>
+              <div className="bg-black/35 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/10">
+                <p className="text-sm sm:text-xl font-bold text-[#F5D778]">25+ Thn</p>
+                <p className="text-[9px] sm:text-[11px] text-neutral-300 uppercase tracking-wider">{t('Pengalaman', 'Experience')}</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="container-wide py-6 sm:py-20">
+      <div className="container-wide py-8 sm:py-16">
         
         {/* Core Services Section */}
-        <div className="mb-8 sm:mb-24">
+        <div className="mb-4 sm:mb-12">
           <div className="max-w-3xl mb-4 sm:mb-12">
             <h2 className="text-xl sm:text-4xl font-bold text-[#2C1810] tracking-tight mb-1.5 sm:mb-4">
               {t('Layanan Teknis Profesional', 'Professional Technical Services')}
@@ -85,16 +101,14 @@ export function ServicesView({ initialData }: ServicesViewProps) {
             </p>
           </div>
 
-          {/* Technical Services Cards - Clean vertical stack on mobile, 3-col on desktop */}
+          {/* Technical Services Cards - Clean Vertical Stack on Mobile, 3-col on Desktop */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-8">
-            <div className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-8 hover:shadow-lg transition-all hover:border-[#2C1810]">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-neutral-100 rounded-lg flex items-center justify-center text-[#2C1810] mb-3 sm:mb-6">
-                <Cog className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2} />
-              </div>
-              <h3 className="font-bold text-[#2C1810] text-sm sm:text-lg mb-1 sm:mb-3">
+            <div className="bg-dark-metallic text-white border border-[#C9A84C]/30 rounded-xl p-5 sm:p-8">
+              <span className="text-[11px] font-bold tracking-[0.2em] text-[#C9A84C] uppercase block mb-2">01</span>
+              <h3 className="font-bold text-white text-base sm:text-lg mb-2 sm:mb-3">
                 {t('Instalasi & Pelatihan', 'Installation & Training')}
               </h3>
-              <p className="text-neutral-600 text-xs sm:text-sm leading-snug sm:leading-relaxed">
+              <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
                 {t(
                   'Instalasi unit mesin secara presisi sesuai standar pabrik. Kami juga memberikan pelatihan operasional dasar bagi staf Anda untuk meminimalisir kesalahan penggunaan (human error).',
                   'Precision machine unit installation according to factory standards. We also provide basic operational training for your staff to minimize human error.'
@@ -102,14 +116,12 @@ export function ServicesView({ initialData }: ServicesViewProps) {
               </p>
             </div>
 
-            <div className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-8 hover:shadow-lg transition-all hover:border-[#2C1810]">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-neutral-100 rounded-lg flex items-center justify-center text-[#2C1810] mb-3 sm:mb-6">
-                <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2} />
-              </div>
-              <h3 className="font-bold text-[#2C1810] text-sm sm:text-lg mb-1 sm:mb-3">
+            <div className="bg-dark-metallic text-white border border-[#C9A84C]/30 rounded-xl p-5 sm:p-8">
+              <span className="text-[11px] font-bold tracking-[0.2em] text-[#C9A84C] uppercase block mb-2">02</span>
+              <h3 className="font-bold text-white text-base sm:text-lg mb-2 sm:mb-3">
                 {t('Garansi & Suku Cadang', 'Warranty & Spare Parts')}
               </h3>
-              <p className="text-neutral-600 text-xs sm:text-sm leading-snug sm:leading-relaxed">
+              <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
                 {t(
                   'Ketenangan pikiran dengan garansi resmi. Kami menjamin ketersediaan suku cadang asli (original spare parts) untuk penggantian komponen secara cepat dan akurat.',
                   'Peace of mind with official warranty. We guarantee the availability of original spare parts for fast and accurate component replacement.'
@@ -117,14 +129,12 @@ export function ServicesView({ initialData }: ServicesViewProps) {
               </p>
             </div>
 
-            <div className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-8 hover:shadow-lg transition-all hover:border-[#2C1810]">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-neutral-100 rounded-lg flex items-center justify-center text-[#2C1810] mb-3 sm:mb-6">
-                <Wrench className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2} />
-              </div>
-              <h3 className="font-bold text-[#2C1810] text-sm sm:text-lg mb-1 sm:mb-3">
+            <div className="bg-dark-metallic text-white border border-[#C9A84C]/30 rounded-xl p-5 sm:p-8">
+              <span className="text-[11px] font-bold tracking-[0.2em] text-[#C9A84C] uppercase block mb-2">03</span>
+              <h3 className="font-bold text-white text-base sm:text-lg mb-2 sm:mb-3">
                 {t('Maintenance & Perbaikan', 'Maintenance & Repair')}
               </h3>
-              <p className="text-neutral-600 text-xs sm:text-sm leading-snug sm:leading-relaxed">
+              <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
                 {t(
                   'Layanan perbaikan darurat dan perawatan berkala (preventive maintenance) untuk menjaga performa mesin tetap di kondisi puncak dan memperpanjang usia pakai aset Anda.',
                   'Emergency repair services and preventive maintenance to keep machine performance at peak condition and extend the lifespan of your assets.'
