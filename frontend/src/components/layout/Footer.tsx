@@ -68,7 +68,7 @@ export function Footer() {
           <div className="w-full lg:hidden grid grid-cols-2 gap-4 items-start">
             {/* Brand */}
             <div className="flex flex-col">
-              <Image src="/logo.png" alt="Holicindo Logo" width={100} height={28} className="object-contain brightness-0 invert mb-2" />
+              <Image src="/logo.png" alt="Holicindo Logo" width={100} height={28} className="object-contain logo-3d-living mb-2" />
               <p className="text-[11px] leading-relaxed text-neutral-300 font-normal">
                 {t(
                   'Spesialis showcase kue, chiller komersial, dan refrigerator industri untuk HORECA Indonesia.',

@@ -30,11 +30,11 @@ export function ProjectsSection({ projects }: { projects: Portfolio[] }) {
         
         {projects.length ? (
           <>
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 -mx-4 px-4 scrollbar-hide sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
               {projects.slice(0, 6).map((p, idx) => (
-                <div key={p.id} className={`group bg-white border border-[#C9A84C] sm:border-2 flex flex-col overflow-hidden ${idx >= 4 ? 'hidden sm:flex' : 'flex'}`}>
+                <div key={p.id} className={`group w-[74vw] flex-shrink-0 snap-center sm:w-auto bg-white border border-[#C9A84C]/80 sm:border-2 sm:border-[#C9A84C] rounded-2xl sm:rounded-none flex flex-col overflow-hidden shadow-sm sm:shadow-none ${idx >= 4 ? 'sm:flex' : 'flex'}`}>
                   {/* Thumbnail */}
-                  <Link href={`/projects/${p.slug}`} className="relative overflow-hidden block h-28 sm:h-[220px]">
+                  <Link href={`/projects/${p.slug}`} className="relative overflow-hidden block h-44 sm:h-[220px]">
                     {p.imageUrl
                       ? <Image src={p.imageUrl} alt={p.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width: 640px) 50vw, 33vw" unoptimized />
                       : <div className="absolute inset-0 bg-neutral-100 flex items-center justify-center"><Building2 size={24} strokeWidth={1} className="text-neutral-300" /></div>

@@ -46,15 +46,14 @@ export function MainHero({ initialData }: MainHeroProps) {
 
   return (
     <section className="relative min-h-[340px] sm:min-h-[520px] md:min-h-[600px] lg:min-h-[680px] py-10 sm:py-20 md:py-28 flex flex-col justify-center overflow-hidden bg-black pt-12 sm:pt-24 pb-12 sm:pb-20">
-      
+
       {/* Background Slideshow */}
       <div className="absolute inset-0 z-0">
         {heroSlides.map((slide, index) => (
           <div
             key={index}
-            className={`absolute inset-0 transition-opacity duration-1000 ${
-              index === currentSlide ? 'opacity-100' : 'opacity-0'
-            }`}
+            className={`absolute inset-0 transition-all duration-[2000ms] ease-out ${index === currentSlide ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
+              }`}
           >
             <Image
               src={slide}
@@ -92,9 +91,8 @@ export function MainHero({ initialData }: MainHeroProps) {
           <button
             key={idx}
             onClick={() => setCurrentSlide(idx)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              idx === currentSlide ? 'w-8 sm:w-10 bg-white' : 'w-2 bg-white/40 hover:bg-white/60'
-            }`}
+            className={`h-1.5 rounded-full transition-all duration-300 ${idx === currentSlide ? 'w-8 sm:w-10 bg-white' : 'w-2 bg-white/40 hover:bg-white/60'
+              }`}
             aria-label={`Go to slide ${idx + 1}`}
           />
         ))}

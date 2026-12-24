@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Settings, Grid } from 'lucide-react';
+import { ArrowRight, Settings, Grid, LayoutGrid, GalleryHorizontalEnd } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { CategoryGrid } from '@/components/products/CategoryGrid';
 
@@ -51,6 +51,7 @@ function isAllowedCategory(cat: any): boolean {
 
 export function ProductsView({ data, roots, category, page, seoInfo, industryCategories, solution, isCatalogPage }: any) {
   const { t } = useLanguage();
+  const [mobileView, setMobileView] = useState<'swipe' | 'grid'>('swipe');
   const basePath = isCatalogPage ? '/catalog' : '/products';
   const isShowcaseRelated = category === 'showcase' || ['cold-case', 'showcase-undercounter', 'show-case'].includes(category);
   const [showcaseOpen, setShowcaseOpen] = useState(true);
@@ -279,17 +280,47 @@ export function ProductsView({ data, roots, category, page, seoInfo, industryCat
               <span className="text-xs sm:text-sm font-light text-neutral-500">
                 {t('Menampilkan', 'Showing')} <strong className="font-bold text-black">{data.items.length}</strong> {t('dari', 'of')} <strong className="font-bold text-black">{data.total}</strong> {t('produk', 'products')}
               </span>
+
+              {/* Mobile View Mode Toggle: Swipe Katalog vs Grid */}
+              <div className="flex md:hidden items-center gap-1 bg-neutral-100 p-1 rounded-xl border border-neutral-200/80">
+                <button
+                  type="button"
+                  onClick={() => setMobileView('swipe')}
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
+                    mobileView === 'swipe' ? 'bg-black text-white shadow-sm' : 'text-neutral-500 hover:text-black'
+                  }`}
+                >
+                  <GalleryHorizontalEnd size={12} />
+                  Katalog
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileView('grid')}
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
+                    mobileView === 'grid' ? 'bg-black text-white shadow-sm' : 'text-neutral-500 hover:text-black'
+                  }`}
+                >
+                  <LayoutGrid size={12} />
+                  Grid
+                </button>
+              </div>
             </div>
 
             {data.items.length > 0 ? (
               <>
-                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+                <div className={
+                  mobileView === 'swipe'
+                    ? 'flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 scrollbar-hide md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 xl:grid-cols-4 md:gap-6'
+                    : 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-6'
+                }>
                   {data.items.map((p: any) => (
                     <Link
                       key={p.id}
                       href={`/products/${p.slug}`}
                       prefetch={true}
-                      className="group relative bg-white border border-neutral-200 hover:border-[#C9A84C]/80 hover:shadow-xl transition-all duration-300 flex flex-col h-full rounded-2xl overflow-hidden active:scale-[0.99]"
+                      className={`group relative bg-white border border-neutral-200 hover:border-[#C9A84C]/80 hover:shadow-xl transition-all duration-300 flex flex-col h-full rounded-2xl overflow-hidden active:scale-[0.98] ${
+                        mobileView === 'swipe' ? 'w-[76vw] sm:w-[46vw] flex-shrink-0 snap-center md:w-auto' : ''
+                      }`}
                     >
                       {/* Product Image Area */}
                       <div className="relative h-44 sm:h-56 bg-gradient-to-b from-[#FAF8F5] to-white overflow-hidden p-4 flex items-center justify-center border-b border-neutral-100">

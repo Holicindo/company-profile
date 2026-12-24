@@ -57,12 +57,12 @@ export function WhyChooseUsSection({ initialData }: WhyChooseUsSectionProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-x-12 gap-y-4 sm:gap-y-16">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 -mx-4 px-4 scrollbar-hide sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-12 sm:gap-y-16">
           {features.map(({ title, desc }, idx) => (
-            <div key={idx} className="border-t-2 border-neutral-900 pt-2.5 sm:pt-6 flex flex-col justify-start">
-              <span className="text-[10px] sm:text-base font-black block mb-0.5 sm:mb-3 uppercase tracking-[0.2em]" style={{ color: '#C9A84C' }}>0{idx + 1}</span>
-              <h3 className="text-black font-bold text-xs sm:text-2xl mb-1 sm:mb-3 tracking-tight leading-snug">{title}</h3>
-              <p className="text-neutral-600 text-[11px] sm:text-base font-normal leading-snug sm:leading-relaxed">{desc}</p>
+            <div key={idx} className="w-[72vw] flex-shrink-0 snap-center sm:w-auto bg-neutral-50/80 sm:bg-transparent p-4 sm:p-0 rounded-2xl sm:rounded-none border border-neutral-200/80 sm:border-0 sm:border-t-2 sm:border-neutral-900 sm:pt-6 flex flex-col justify-start">
+              <span className="text-[10px] sm:text-base font-black block mb-1 sm:mb-3 uppercase tracking-[0.2em]" style={{ color: '#C9A84C' }}>0{idx + 1}</span>
+              <h3 className="text-black font-bold text-sm sm:text-2xl mb-1.5 sm:mb-3 tracking-tight leading-snug">{title}</h3>
+              <p className="text-neutral-600 text-xs sm:text-base font-normal leading-relaxed">{desc}</p>
             </div>
           ))}
         </div>
