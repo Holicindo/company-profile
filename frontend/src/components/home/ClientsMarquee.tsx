@@ -26,6 +26,8 @@ const FALLBACK_CLIENTS = [
 ];
 
 export function ClientsMarquee() {
+  // Temporarily hidden per request
+  return null;
   const { t } = useLanguage();
   const [clients, setClients] = useState<Client[]>(FALLBACK_CLIENTS);
 

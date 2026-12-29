@@ -26,14 +26,6 @@ export function Navbar() {
   const navLinks: NavLink[] = [
     { label: t('Beranda', 'Home'), href: '/' },
     { 
-      label: t('Tentang Kami', 'About Us'), 
-      href: '/about',
-      children: [
-        { label: t('Layanan', 'Services'), href: '/services' },
-        { label: t('Pengalaman Proyek', 'Project Experiences'), href: '/projects' },
-      ]
-    },
-    { 
       label: t('Produk', 'Products'), 
       href: '/catalog',
       children: [
@@ -52,9 +44,16 @@ export function Navbar() {
         { label: t('Bakery and Pastry Brands', 'Bakery and Pastry Brands'), href: '/products/industry/bakery-pastry' },
         { label: t('Coffee Chains & Dessert Boutique', 'Coffee Chains & Dessert Boutique'), href: '/products/industry/coffee-dessert' },
         { label: t('Retail Supermarket & Food Service', 'Retail Supermarket & Food Service'), href: '/products/industry/retail-supermarket' },
+        { 
+          label: t('CUSTOM DESIGN', 'CUSTOM DESIGN'),
+          isHeader: true,
+        },
+        { label: t('Custom Design Unit', 'Custom Design Unit'), href: '/custom-design' },
       ]
     },
+    { label: t('Proyek', 'Projects'), href: '/projects' },
     { label: t('Insights', 'Insights'), href: '/news' },
+    { label: t('Tentang Kami', 'About Us'), href: '/about' },
   ];
 
   useEffect(() => {
@@ -78,7 +77,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50">
       <nav className={clsx("relative transition-all duration-300 border-b border-gold-subtle bg-dark-metallic", scrolled ? "shadow-md py-2" : "py-2.5")}>
-        <div className="container-wide">
+        <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14 md:h-16 gap-4 lg:gap-8">
             
             {/* Logo - Left */}

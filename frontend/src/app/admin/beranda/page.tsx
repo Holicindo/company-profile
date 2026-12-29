@@ -46,6 +46,18 @@ export default function EditBerandaPage() {
         { name: '', slug: '', description: '', image: '' },
       ],
     },
+    customDesign: {
+      eyebrowId: 'CUSTOM DESIGN UNIT',
+      eyebrowEn: 'CUSTOM DESIGN UNIT',
+      titleId: 'Desain & dimensi custom untuk ',
+      titleEn: 'Custom design & dimensions for ',
+      subtitleId: 'showcase, chiller, dan bar system yang presisi sesuai outlet Anda.',
+      subtitleEn: 'showcases, chillers, and bar systems tailored precisely to your outlet.',
+      image: '/images/about/hero-bg-02.jpg',
+      marqueeText: '100% CUSTOM, 3D DRAWING, SUS304 PREMIUM',
+      ctaLink: '/custom-design',
+      waLink: 'https://wa.me/6281111825718?text=Halo%20Holicindo%2C%20saya%20ingin%20konsultasi%20Custom%20Design%20Unit.',
+    },
     whyChooseUs: {
       title: '',
       subtitle: '',
@@ -88,6 +100,17 @@ export default function EditBerandaPage() {
               { name: '', slug: '', description: '', image: '' },
             ],
           },
+          customDesign: {
+            eyebrowId: 'CUSTOM DESIGN UNIT',
+            eyebrowEn: 'CUSTOM DESIGN UNIT',
+            titleId: 'Desain & dimensi custom untuk ',
+            titleEn: 'Custom design & dimensions for ',
+            subtitleId: 'showcase, chiller, dan bar system yang presisi sesuai outlet Anda.',
+            subtitleEn: 'showcases, chillers, and bar systems tailored precisely to your outlet.',
+            image: '/images/about/hero-bg-02.jpg',
+            ctaLink: '/custom-design',
+            waLink: 'https://wa.me/6281111825718?text=Halo%20Holicindo%2C%20saya%20ingin%20konsultasi%20Custom%20Design%20Unit.',
+          },
           whyChooseUs: {
             title: '',
             subtitle: '',
@@ -102,6 +125,10 @@ export default function EditBerandaPage() {
             ...defaultSections.productCategories,
             ...(data.sections.productCategories || {}),
             cards: data.sections.productCategories?.cards || defaultSections.productCategories.cards,
+          },
+          customDesign: {
+            ...defaultSections.customDesign,
+            ...(data.sections.customDesign || {}),
           },
         });
         
@@ -364,71 +391,20 @@ export default function EditBerandaPage() {
           </div>
         </section>
 
-        {/* Hero Section (dengan gambar produk) */}
+        {/* Hero Section (merged into MainHero) */}
         <section className="bg-white p-6 rounded-2xl border-2 border-[#2C1810]/20">
           <h2 className="text-xl font-bold text-[#2C1810] mb-4 pb-3 border-b-2 border-[#2C1810]/10">
-            Hero Section (Produk)
+            Konten Tambahan Hero &amp; Video YouTube
           </h2>
           <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-semibold text-[#2C1810] mb-2">Badge</label>
-              <input
-                type="text"
-                value={sections.heroSection.badge}
-                onChange={e => setSections({ ...sections, heroSection: { ...sections.heroSection, badge: e.target.value } })}
-                className="w-full px-4 py-3 bg-white border-2 border-[#2C1810]/20 rounded-xl text-[#2C1810] focus:outline-none focus:ring-2 focus:ring-[#B8941E]/50"
-              />
-            </div>
             <BilingualInput
-              label="Judul"
-              valueId={sections.heroSection.titleId || sections.heroSection.title || ''}
-              valueEn={sections.heroSection.titleEn || ''}
-              onChangeId={val => setSections({ ...sections, heroSection: { ...sections.heroSection, title: val, titleId: val } })}
-              onChangeEn={val => setSections({ ...sections, heroSection: { ...sections.heroSection, titleEn: val } })}
-              placeholderId="Tingkatkan Daya Jual dengan Showcase & Chiller Premium."
-            />
-            <BilingualInput
-              label="Deskripsi"
+              label="Deskripsi di Bawah Judul Hero"
               type="textarea"
               valueId={sections.heroSection.descriptionId || sections.heroSection.description || ''}
               valueEn={sections.heroSection.descriptionEn || ''}
               onChangeId={val => setSections({ ...sections, heroSection: { ...sections.heroSection, description: val, descriptionId: val } })}
               onChangeEn={val => setSections({ ...sections, heroSection: { ...sections.heroSection, descriptionEn: val } })}
             />
-            <ImageUpload
-              label="Gambar Produk"
-              value={sections.heroSection.image}
-              onChange={url => setSections({ ...sections, heroSection: { ...sections.heroSection, image: url } })}
-            />
-            <div className="grid grid-cols-3 gap-4">
-              <div>
-                <label className="block text-sm font-semibold text-[#2C1810] mb-2">Stat: Produk</label>
-                <input
-                  type="text"
-                  value={sections.heroSection.stats.products}
-                  onChange={e => setSections({ ...sections, heroSection: { ...sections.heroSection, stats: { ...sections.heroSection.stats, products: e.target.value } } })}
-                  className="w-full px-4 py-2 bg-white border-2 border-[#2C1810]/20 rounded-xl text-[#2C1810] focus:outline-none focus:ring-2 focus:ring-[#B8941E]/50"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-[#2C1810] mb-2">Stat: Garansi</label>
-                <input
-                  type="text"
-                  value={sections.heroSection.stats.warranty}
-                  onChange={e => setSections({ ...sections, heroSection: { ...sections.heroSection, stats: { ...sections.heroSection.stats, warranty: e.target.value } } })}
-                  className="w-full px-4 py-2 bg-white border-2 border-[#2C1810]/20 rounded-xl text-[#2C1810] focus:outline-none focus:ring-2 focus:ring-[#B8941E]/50"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-[#2C1810] mb-2">Stat: Support</label>
-                <input
-                  type="text"
-                  value={sections.heroSection.stats.support}
-                  onChange={e => setSections({ ...sections, heroSection: { ...sections.heroSection, stats: { ...sections.heroSection.stats, support: e.target.value } } })}
-                  className="w-full px-4 py-2 bg-white border-2 border-[#2C1810]/20 rounded-xl text-[#2C1810] focus:outline-none focus:ring-2 focus:ring-[#B8941E]/50"
-                />
-              </div>
-            </div>
             <div>
               <label className="block text-sm font-semibold text-[#2C1810] mb-2">URL Video YouTube</label>
               <input
@@ -445,7 +421,7 @@ export default function EditBerandaPage() {
         {/* Product Categories Cards */}
         <section className="bg-white p-6 rounded-2xl border-2 border-[#2C1810]/20">
           <h2 className="text-xl font-bold text-[#2C1810] mb-4 pb-3 border-b-2 border-[#2C1810]/10">
-            Kategori Produk (3 Kartu Showcase)
+            Kategori Produk (3D Orbital Showcase)
           </h2>
           <div className="space-y-4">
             <BilingualInput
@@ -562,6 +538,79 @@ export default function EditBerandaPage() {
           </div>
         </section>
 
+        {/* Custom Design Unit */}
+        <section className="bg-white p-6 rounded-2xl border-2 border-[#2C1810]/20">
+          <h2 className="text-xl font-bold text-[#2C1810] mb-4 pb-3 border-b-2 border-[#2C1810]/10">
+            Custom Design Unit
+          </h2>
+          <div className="space-y-4">
+            <BilingualInput
+              label="Label Atas (Gold)"
+              valueId={sections.customDesign?.eyebrowId || ''}
+              valueEn={sections.customDesign?.eyebrowEn || ''}
+              onChangeId={val => setSections({ ...sections, customDesign: { ...sections.customDesign, eyebrowId: val } })}
+              onChangeEn={val => setSections({ ...sections, customDesign: { ...sections.customDesign, eyebrowEn: val } })}
+              placeholderId="CUSTOM DESIGN UNIT"
+            />
+            <BilingualInput
+              label="Judul Utama (Hitam)"
+              valueId={sections.customDesign?.titleId || ''}
+              valueEn={sections.customDesign?.titleEn || ''}
+              onChangeId={val => setSections({ ...sections, customDesign: { ...sections.customDesign, titleId: val } })}
+              onChangeEn={val => setSections({ ...sections, customDesign: { ...sections.customDesign, titleEn: val } })}
+              placeholderId="Desain & dimensi custom untuk "
+            />
+            <BilingualInput
+              label="Subjudul (Abu-abu)"
+              type="textarea"
+              valueId={sections.customDesign?.subtitleId || ''}
+              valueEn={sections.customDesign?.subtitleEn || ''}
+              onChangeId={val => setSections({ ...sections, customDesign: { ...sections.customDesign, subtitleId: val } })}
+              onChangeEn={val => setSections({ ...sections, customDesign: { ...sections.customDesign, subtitleEn: val } })}
+              placeholderId="showcase, chiller, dan bar system yang presisi sesuai outlet Anda."
+            />
+            <ImageUpload
+              label="Gambar Custom Design"
+              value={sections.customDesign?.image || ''}
+              onChange={url => setSections({ ...sections, customDesign: { ...sections.customDesign, image: url } })}
+            />
+            <div>
+              <label className="block text-sm font-semibold text-[#2C1810] mb-2">
+                Teks Berjalan / Marquee <span className="font-normal text-neutral-500">(pisahkan dengan koma)</span>
+              </label>
+              <input
+                type="text"
+                value={sections.customDesign?.marqueeText || ''}
+                onChange={e => setSections({ ...sections, customDesign: { ...sections.customDesign, marqueeText: e.target.value } })}
+                placeholder="100% CUSTOM, 3D DRAWING, SUS304 PREMIUM"
+                className="w-full px-4 py-3 bg-white border-2 border-[#2C1810]/20 rounded-xl text-[#2C1810] focus:outline-none focus:ring-2 focus:ring-[#B8941E]/50"
+              />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-semibold text-[#2C1810] mb-2">Link Tombol Pelajari</label>
+                <input
+                  type="text"
+                  value={sections.customDesign?.ctaLink || ''}
+                  onChange={e => setSections({ ...sections, customDesign: { ...sections.customDesign, ctaLink: e.target.value } })}
+                  placeholder="/custom-design"
+                  className="w-full px-4 py-3 bg-white border-2 border-[#2C1810]/20 rounded-xl text-[#2C1810] focus:outline-none focus:ring-2 focus:ring-[#B8941E]/50"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-[#2C1810] mb-2">Link Tombol WhatsApp</label>
+                <input
+                  type="text"
+                  value={sections.customDesign?.waLink || ''}
+                  onChange={e => setSections({ ...sections, customDesign: { ...sections.customDesign, waLink: e.target.value } })}
+                  placeholder="https://wa.me/..."
+                  className="w-full px-4 py-3 bg-white border-2 border-[#2C1810]/20 rounded-xl text-[#2C1810] focus:outline-none focus:ring-2 focus:ring-[#B8941E]/50"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Why Choose Us */}
         <section className="bg-white p-6 rounded-2xl border-2 border-[#2C1810]/20">
           <h2 className="text-xl font-bold text-[#2C1810] mb-4 pb-3 border-b-2 border-[#2C1810]/10">
@@ -577,13 +626,10 @@ export default function EditBerandaPage() {
               placeholderId="Mengapa Memilih Kami"
             />
             
-            <BilingualInput
-              label="Subtitle"
-              type="textarea"
-              valueId={sections.whyChooseUs?.subtitleId || sections.whyChooseUs?.subtitle || ''}
-              valueEn={sections.whyChooseUs?.subtitleEn || ''}
-              onChangeId={val => setSections({ ...sections, whyChooseUs: { ...sections.whyChooseUs, subtitleId: val, subtitle: val } })}
-              onChangeEn={val => setSections({ ...sections, whyChooseUs: { ...sections.whyChooseUs, subtitleEn: val } })}
+            <ImageUpload
+              label="Gambar Kartu Showcase (Teknisi Berpengalaman)"
+              value={sections.whyChooseUs?.image || ''}
+              onChange={url => setSections({ ...sections, whyChooseUs: { ...sections.whyChooseUs, image: url } })}
             />
             <div>
               <div className="flex items-center justify-between mb-3">

@@ -12,8 +12,8 @@ export default function ProductGallery({ gallery, productName }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <div className="w-full lg:w-[55%]">
-      <div className="relative bg-neutral-50/60 lg:bg-white w-full aspect-square rounded-2xl lg:rounded-none border border-neutral-200/80 lg:border-neutral-200 shadow-sm lg:shadow-none overflow-hidden">
+    <div className="w-full lg:w-[55%] lg:sticky lg:top-24 lg:self-start">
+      <div className="relative bg-[#F6F6F4] w-full aspect-square rounded-3xl border border-neutral-200/80 shadow-sm overflow-hidden">
         {gallery[activeIndex] ? (
           <Image
             src={gallery[activeIndex]}
@@ -38,17 +38,16 @@ export default function ProductGallery({ gallery, productName }: Props) {
             <button
               key={i}
               onClick={() => setActiveIndex(i)}
-              className={`relative flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-xl lg:rounded-none border transition-all bg-white overflow-hidden ${
-                activeIndex === i ? 'border-black ring-1 ring-black lg:ring-0' : 'border-neutral-200 hover:border-neutral-400'
-              }`}
+              className={`relative flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-xl lg:rounded-none border transition-all bg-white overflow-hidden ${activeIndex === i ? 'border-black ring-1 ring-black lg:ring-0' : 'border-neutral-200 hover:border-neutral-400'
+                }`}
             >
-              <Image 
-                src={url} 
-                alt={`Gambar ${i + 1}`} 
-                fill 
-                className="object-contain p-1.5 sm:p-2" 
-                sizes="96px" 
-                unoptimized 
+              <Image
+                src={url}
+                alt={`Gambar ${i + 1}`}
+                fill
+                className="object-contain p-1.5 sm:p-2"
+                sizes="96px"
+                unoptimized
               />
             </button>
           ))}

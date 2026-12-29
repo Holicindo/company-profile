@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { Upload, X, Loader2, Link as LinkIcon, Image as ImageIcon } from 'lucide-react';
+import { Upload, X, Loader2, Link as LinkIcon, Image as ImageIcon, Eraser } from 'lucide-react';
 import { getImageUrl } from '@/lib/api';
 
 interface Props {
@@ -14,8 +14,91 @@ interface Props {
 export default function ImageUpload({ value, onChange, label = 'Gambar', hint }: Props) {
   const [mode, setMode] = useState<'url' | 'upload'>('url');
   const [uploading, setUploading] = useState(false);
+  const [removingBg, setRemovingBg] = useState(false);
   const [uploadError, setUploadError] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
+
+  // Hapus background putih/terang otomatis via Canvas flood-fill dari tepi gambar
+  const handleRemoveBg = async () => {
+    if (!value) {
+      setUploadError('Masukkan atau upload gambar terlebih dahulu.');
+      return;
+    }
+    setRemovingBg(true);
+    setUploadError('');
+    try {
+      const img = new window.Image();
+      img.crossOrigin = 'anonymous';
+      const loadSrc =
+        value.startsWith('http://') || value.startsWith('https://')
+          ? `/api/image-proxy?url=${encodeURIComponent(value)}`
+          : value;
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error('Gagal memuat gambar untuk Remove BG.'));
+        img.src = loadSrc;
+      });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas tidak tersedia di browser.');
+      ctx.drawImage(img, 0, 0);
+
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imageData.data;
+      const w = canvas.width;
+      const h = canvas.height;
+      const visited = new Uint8Array(w * h);
+
+      const isBg = (i: number) => {
+        const idx = i * 4;
+        const r = data[idx];
+        const g = data[idx + 1];
+        const b = data[idx + 2];
+        const a = data[idx + 3];
+        if (a < 20) return true;
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        return r >= 228 && g >= 228 && b >= 228 && max - min <= 25;
+      };
+
+      const stack: number[] = [];
+      for (let x = 0; x < w; x++) {
+        stack.push(x);
+        stack.push((h - 1) * w + x);
+      }
+      for (let y = 1; y < h - 1; y++) {
+        stack.push(y * w);
+        stack.push(y * w + (w - 1));
+      }
+
+      while (stack.length > 0) {
+        const p = stack.pop()!;
+        if (visited[p]) continue;
+        visited[p] = 1;
+        if (!isBg(p)) continue;
+        data[p * 4 + 3] = 0;
+        const x = p % w;
+        const y = (p - x) / w;
+        if (x > 0) stack.push(p - 1);
+        if (x < w - 1) stack.push(p + 1);
+        if (y > 0) stack.push(p - w);
+        if (y < h - 1) stack.push(p + w);
+      }
+
+      ctx.putImageData(imageData, 0, 0);
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('Gagal memproses gambar transparan.');
+      const pngFile = new File([blob], `nobg-${Date.now()}.png`, { type: 'image/png' });
+      await handleFile(pngFile);
+    } catch (err: any) {
+      setUploadError(err.message || 'Gagal menghapus background.');
+    } finally {
+      setRemovingBg(false);
+    }
+  };
 
   // Upload file ke backend → simpan ke /public/uploads (via API route) dengan fallback ke Base64 Data URL
   const handleFile = async (file: File) => {
@@ -91,21 +174,34 @@ export default function ImageUpload({ value, onChange, label = 'Gambar', hint }:
     <div className="space-y-2">
       {label && <label className="block text-sm font-semibold text-[#2C1810]">{label}</label>}
 
-      {/* Mode toggle */}
-      <div className="flex rounded-xl border-2 border-[#2C1810]/20 overflow-hidden w-fit text-xs">
+      {/* Mode toggle + Remove BG button */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex rounded-xl border-2 border-[#2C1810]/20 overflow-hidden w-fit text-xs">
+          <button
+            type="button"
+            onClick={() => setMode('url')}
+            className={`px-3 py-1.5 flex items-center gap-1.5 font-bold transition ${mode === 'url' ? 'bg-gradient-to-r from-[#2C1810] to-[#1a0f0a] text-white' : 'bg-white text-[#2C1810]/70 hover:bg-[#F5F1E8]'}`}
+          >
+            <LinkIcon size={12} /> URL
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('upload')}
+            className={`px-3 py-1.5 flex items-center gap-1.5 font-bold transition ${mode === 'upload' ? 'bg-gradient-to-r from-[#2C1810] to-[#1a0f0a] text-white' : 'bg-white text-[#2C1810]/70 hover:bg-[#F5F1E8]'}`}
+          >
+            <Upload size={12} /> Upload File
+          </button>
+        </div>
+
         <button
           type="button"
-          onClick={() => setMode('url')}
-          className={`px-3 py-1.5 flex items-center gap-1.5 font-bold transition ${mode === 'url' ? 'bg-gradient-to-r from-[#2C1810] to-[#1a0f0a] text-white' : 'bg-white text-[#2C1810]/70 hover:bg-[#F5F1E8]'}`}
+          onClick={handleRemoveBg}
+          disabled={!value || removingBg || uploading}
+          className="px-3 py-1.5 rounded-xl border-2 border-[#C9A84C]/50 bg-[#FAF4E6] text-[#2C1810] hover:bg-[#C9A84C] hover:text-black disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 text-xs font-bold transition"
+          title="Hapus background putih otomatis menjadi PNG transparan"
         >
-          <LinkIcon size={12} /> URL
-        </button>
-        <button
-          type="button"
-          onClick={() => setMode('upload')}
-          className={`px-3 py-1.5 flex items-center gap-1.5 font-bold transition ${mode === 'upload' ? 'bg-gradient-to-r from-[#2C1810] to-[#1a0f0a] text-white' : 'bg-white text-[#2C1810]/70 hover:bg-[#F5F1E8]'}`}
-        >
-          <Upload size={12} /> Upload File
+          {removingBg ? <Loader2 size={12} className="animate-spin" /> : <Eraser size={12} />}
+          {removingBg ? 'Menghapus BG...' : 'Remove BG'}
         </button>
       </div>
 

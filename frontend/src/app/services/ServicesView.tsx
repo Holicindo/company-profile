@@ -67,11 +67,7 @@ export function ServicesView({ initialData }: ServicesViewProps) {
               )}
             </p>
             {/* Industrial SLA Glass Pills */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 w-full max-w-xl pt-4 border-t border-white/15">
-              <div className="bg-black/35 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/10">
-                <p className="text-sm sm:text-xl font-bold text-[#F5D778]">24/7</p>
-                <p className="text-[9px] sm:text-[11px] text-neutral-300 uppercase tracking-wider">{t('Respon Cepat', 'Fast Response')}</p>
-              </div>
+            <div className="grid grid-cols-2 gap-2 sm:gap-4 w-full max-w-md pt-4 border-t border-white/15">
               <div className="bg-black/35 backdrop-blur-md rounded-2xl py-2.5 px-2 border border-white/10">
                 <p className="text-sm sm:text-xl font-bold text-[#F5D778]">100%</p>
                 <p className="text-[9px] sm:text-[11px] text-neutral-300 uppercase tracking-wider">{t('Part Asli', 'Original Parts')}</p>
