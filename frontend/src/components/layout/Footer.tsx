@@ -173,12 +173,12 @@ export function Footer() {
 
       {/* Copyright Bar */}
       <div className="border-t border-gold-subtle relative z-10 bg-[#080301]">
-        <div className="container-wide py-3 sm:py-4">
-          <div className="flex flex-row items-center justify-between gap-1">
-            <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-neutral-300">
+        <div className="container-wide py-2.5 sm:py-3.5">
+          <div className="flex flex-row items-center justify-between gap-2 overflow-hidden">
+            <p className="text-[7px] sm:text-[10px] font-semibold uppercase tracking-wide sm:tracking-widest text-neutral-300 whitespace-nowrap">
               © {new Date().getFullYear()} Holicindo. All rights reserved.
             </p>
-            <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-neutral-300 text-right">
+            <p className="text-[7px] sm:text-[10px] font-semibold uppercase tracking-wide sm:tracking-widest text-neutral-300 text-right whitespace-nowrap truncate">
               {t('Food Machinery, Refrigerator & Showcase', 'Food Machinery, Refrigerator & Showcase')}
             </p>
           </div>

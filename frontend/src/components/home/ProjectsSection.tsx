@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Building2, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -10,7 +10,16 @@ import { useLanguage } from '@/context/LanguageContext';
 export function ProjectsSection({ projects }: { projects: Portfolio[] }) {
   const { t } = useLanguage();
   const [activeIdx, setActiveIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const items = projects.slice(0, 6);
+
+  useEffect(() => {
+    if (isPaused || items.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % items.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [isPaused, items.length]);
 
   return (
     <section className="py-8 sm:py-16 bg-white relative overflow-hidden border-b border-neutral-200">
@@ -19,7 +28,7 @@ export function ProjectsSection({ projects }: { projects: Portfolio[] }) {
           <div>
             <p className="text-[#C9A84C] font-black text-xs sm:text-sm uppercase tracking-[0.25em] mb-1.5 sm:mb-4">Portfolio</p>
             <h2 className="text-xl sm:text-4xl md:text-5xl font-bold text-black tracking-tight mb-1.5 sm:mb-4">Project Experiences</h2>
-            <p className="text-neutral-500 font-light text-xs sm:text-lg">
+            <p className="text-neutral-800 font-normal text-xs sm:text-lg">
               {t(
                 'Jejak keberhasilan instalasi mesin kami yang telah dipercaya oleh ratusan pelaku industri F&B dan HORECA di Indonesia.',
                 'The track record of our successful machine installations, trusted by hundreds of F&B and HORECA industry players in Indonesia.'
@@ -32,7 +41,13 @@ export function ProjectsSection({ projects }: { projects: Portfolio[] }) {
         </div>
 
         {items.length ? (
-          <div className="relative rounded-2xl sm:rounded-3xl bg-neutral-50 text-neutral-900 border border-neutral-200 p-3 sm:p-10 overflow-hidden">
+          <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onTouchStart={() => setIsPaused(true)}
+            onTouchEnd={() => setIsPaused(false)}
+            className="relative rounded-2xl sm:rounded-3xl bg-neutral-50 text-neutral-900 border border-neutral-200 px-3 pt-4 pb-12 sm:px-10 sm:pt-10 sm:pb-20 overflow-hidden"
+          >
             <div className="relative h-56 sm:h-96 flex items-center justify-center [perspective:1100px]">
               {items.map((p, idx) => {
                 let offset = idx - (activeIdx % items.length);
@@ -60,7 +75,13 @@ export function ProjectsSection({ projects }: { projects: Portfolio[] }) {
                       zIndex: isCenter ? 20 : isSide ? 10 : 1,
                     }}
                   >
-                    <div className="bg-white border border-neutral-200 hover:border-[#C9A84C] rounded-xl sm:rounded-2xl overflow-hidden shadow-lg sm:shadow-xl">
+                    <div
+                      className="bg-white border border-neutral-200 hover:border-[#C9A84C] rounded-xl sm:rounded-2xl overflow-hidden shadow-lg sm:shadow-xl"
+                      style={{
+                        WebkitBoxReflect:
+                          'below 8px linear-gradient(transparent 58%, rgba(255,255,255,0.26))',
+                      }}
+                    >
                       <Link href={`/projects/${p.slug}`} className="relative block h-32 sm:h-56 overflow-hidden group">
                         {p.imageUrl ? (
                           <Image

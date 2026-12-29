@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface WhyChooseUsSectionProps {
@@ -79,72 +78,69 @@ export function WhyChooseUsSection({ initialData }: WhyChooseUsSectionProps) {
 
         {/* Asymmetric 3D Bento Grid: 2x2 on Mobile, 3-col Asymmetric on Desktop */}
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 [perspective:1200px]">
-          {/* Card 1: Kualitas Terjamin */}
+          {/* Card 1: Kualitas Terjamin — Warm Cream Gold (bottom-right gold hint) */}
           <div
             className="relative rounded-2xl sm:rounded-3xl p-4 sm:p-8 min-h-[130px] sm:min-h-[170px] flex flex-col justify-center items-center text-center shadow-sm overflow-hidden"
             style={{
-              background: 'linear-gradient(135deg, #F7F3EC, #E6DDD2)',
+              background: 'linear-gradient(135deg, #FCF8F0, #E8DCC7)',
               ...splitStyle('24px', '18px', 350),
             }}
           >
-            <div className="pointer-events-none absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-[#C9A84C]/25 blur-2xl" />
+            <div className="pointer-events-none absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-[#C9A84C]/28 blur-2xl" />
             <h3 className="text-xs sm:text-xl font-semibold text-neutral-900 mb-1 sm:mb-2 relative z-10">{f0.title}</h3>
-            <p className="text-[10px] sm:text-sm text-neutral-600 leading-snug sm:leading-relaxed max-w-xs relative z-10">{f0.desc}</p>
+            <p className="text-[10px] sm:text-sm text-neutral-700 leading-snug sm:leading-relaxed max-w-xs relative z-10">{f0.desc}</p>
           </div>
 
-          {/* Card 2: Garansi Resmi */}
+          {/* Card 2: Garansi Resmi — Warm Cream Gold (top-left sand hint) */}
           <div
             className="relative rounded-2xl sm:rounded-3xl p-4 sm:p-8 min-h-[130px] sm:min-h-[170px] flex flex-col justify-center items-center text-center shadow-sm overflow-hidden"
             style={{
-              background: 'linear-gradient(135deg, #EDE8E1, #DCD1C2)',
+              background: 'linear-gradient(225deg, #FBF7EE, #EFE3CF)',
               ...splitStyle('24px', '18px', 750),
             }}
           >
-            <div className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 w-28 h-28 rounded-full bg-[#2C1810]/20 blur-xl" />
+            <div className="pointer-events-none absolute -top-10 -left-10 w-32 h-32 rounded-full bg-[#D8C29D]/35 blur-2xl" />
             <h3 className="text-xs sm:text-xl font-semibold text-neutral-900 mb-1 sm:mb-2 relative z-10">{f1.title}</h3>
-            <p className="text-[10px] sm:text-sm text-neutral-600 leading-snug sm:leading-relaxed max-w-xs relative z-10">{f1.desc}</p>
+            <p className="text-[10px] sm:text-sm text-neutral-700 leading-snug sm:leading-relaxed max-w-xs relative z-10">{f1.desc}</p>
           </div>
 
-          {/* Card 3: 5000+ Project (Tall Right on Desktop, Side-by-side with Teknisi on Mobile) */}
+          {/* Card 3: 5000+ Project — Warm Cream Gold (vertical soft gold hint) */}
           <div
-            className="order-4 lg:order-none lg:row-span-2 relative z-20 overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#9E846C] via-[#4A3222] to-[#1D1008] text-white p-4 sm:p-8 flex flex-col justify-between min-h-[170px] sm:min-h-[300px] shadow-xl"
+            className="order-4 lg:order-none lg:row-span-2 relative z-20 overflow-hidden rounded-2xl sm:rounded-3xl text-neutral-900 p-4 sm:p-8 flex flex-col justify-between min-h-[170px] sm:min-h-[300px] shadow-sm border border-[#E6D7BE]/60"
             style={{
+              background: 'linear-gradient(180deg, #FDF9F2 0%, #EFE1C8 60%, #E3CFAF 100%)',
               transform: expanded ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(-104%, 0, 0) scale(1.02)',
               transition: 'transform 1100ms cubic-bezier(0.22, 1, 0.36, 1)',
               willChange: 'transform',
             }}
           >
             <div
-              className="pointer-events-none absolute -top-16 -left-16 w-64 h-64 rounded-full bg-[#F5D778]/25 blur-[60px]"
+              className="pointer-events-none absolute -top-16 -left-16 w-56 h-56 rounded-full bg-[#C9A84C]/22 blur-[50px]"
               style={{ animation: 'float-3d-stage 7s ease-in-out infinite' }}
             />
             <div className="relative z-10 text-center lg:pt-4">
-              <h3 className="text-sm sm:text-3xl font-semibold text-white mb-1 sm:mb-3 leading-tight">{f3.title}</h3>
-              <p className="text-[10px] sm:text-sm text-neutral-200/90 leading-snug sm:leading-relaxed">{f3.desc}</p>
+              <h3 className="text-sm sm:text-3xl font-semibold text-neutral-900 mb-1 sm:mb-3 leading-tight">{f3.title}</h3>
+              <p className="text-[10px] sm:text-sm text-neutral-700 leading-snug sm:leading-relaxed">{f3.desc}</p>
             </div>
-            <div className="relative z-10 border-t border-white/15 pt-2.5 sm:pt-6 mt-3 sm:mt-8">
-              <h4 className="text-[11px] sm:text-lg font-semibold text-[#F5D778] mb-0.5 sm:mb-1.5">{f4.title}</h4>
-              <p className="text-[10px] sm:text-sm text-neutral-200/85 leading-snug sm:leading-relaxed">{f4.desc}</p>
+            <div className="relative z-10 border-t border-[#C9A84C]/30 pt-2.5 sm:pt-6 mt-3 sm:mt-8">
+              <h4 className="text-[11px] sm:text-lg font-semibold text-[#8C6715] mb-0.5 sm:mb-1.5">{f4.title}</h4>
+              <p className="text-[10px] sm:text-sm text-neutral-700 leading-snug sm:leading-relaxed">{f4.desc}</p>
             </div>
           </div>
 
-          {/* Card 4: Teknisi Berpengalaman (Wide Photo on Desktop, Side-by-side with 5000+ on Mobile) */}
+          {/* Card 4: Teknisi Berpengalaman — Warm Cream Gold (soft radial top-right hint) */}
           <div
-            className="order-3 lg:order-none lg:col-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[170px] sm:min-h-[260px] flex flex-col justify-end p-4 sm:p-8 text-center shadow-md group"
-            style={splitStyle('0px', '24px', 1150)}
+            className="order-3 lg:order-none lg:col-span-2 relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[170px] sm:min-h-[240px] flex flex-col justify-center items-center p-4 sm:p-8 text-center shadow-sm"
+            style={{
+              background: 'linear-gradient(160deg, #F6EFE2 0%, #EDE2CE 55%, #E7D8BE 100%)',
+              ...splitStyle('0px', '24px', 1150),
+            }}
           >
-            <Image
-              src={initialData?.image || '/images/about/hero-bg-02.jpg'}
-              alt={f2.title}
-              fill
-              className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-              sizes="(max-width: 1024px) 50vw, 66vw"
-              unoptimized
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
+            <div className="pointer-events-none absolute -top-10 -right-10 w-44 h-44 rounded-full bg-[#C9A84C]/20 blur-2xl" />
+            <div className="pointer-events-none absolute -bottom-12 left-1/4 w-44 h-44 rounded-full bg-white/50 blur-2xl" />
             <div className="relative z-10 max-w-lg mx-auto">
-              <h3 className="text-sm sm:text-3xl font-semibold text-white mb-1 sm:mb-2 leading-snug">{f2.title}</h3>
-              <p className="text-[10px] sm:text-sm text-neutral-200 leading-snug sm:leading-relaxed">{f2.desc}</p>
+              <h3 className="text-sm sm:text-3xl font-semibold text-neutral-900 mb-1 sm:mb-2 leading-snug">{f2.title}</h3>
+              <p className="text-[10px] sm:text-sm text-neutral-700 leading-snug sm:leading-relaxed">{f2.desc}</p>
             </div>
           </div>
         </div>

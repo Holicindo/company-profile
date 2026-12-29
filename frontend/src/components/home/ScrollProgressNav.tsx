@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const SECTIONS = [
   { id: 'section-categories', num: '01', label: 'Kategori' },
@@ -10,31 +10,36 @@ const SECTIONS = [
 ];
 
 export function ScrollProgressNav() {
-  const [activeId, setActiveId] = useState(SECTIONS[0].id);
-  const [showNav, setShowNav] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [visible, setVisible] = useState(false);
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastActiveRef = useRef<string | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const hero = document.getElementById('section-hero');
-      const threshold = hero ? hero.offsetHeight * 0.65 : 350;
-      setShowNav(window.scrollY > threshold);
+    const showBadgeTemporarily = (id: string) => {
+      setActiveId(id);
+      setVisible(true);
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = setTimeout(() => {
+        setVisible(false);
+      }, 1600);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
-  useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
+        const current = entries
           .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (!current?.target?.id) return;
+        const id = current.target.id;
+
+        if (id !== lastActiveRef.current) {
+          lastActiveRef.current = id;
+          showBadgeTemporarily(id);
         }
       },
-      { rootMargin: '-30% 0px -30% 0px', threshold: [0.1, 0.4, 0.7] }
+      { rootMargin: '-35% 0px -35% 0px', threshold: [0.1, 0.35, 0.6] }
     );
 
     SECTIONS.forEach(({ id }) => {
@@ -42,56 +47,42 @@ export function ScrollProgressNav() {
       if (el) observer.observe(el);
     });
 
-    return () => observer.disconnect();
+    // Reset when scrolled back up to Hero
+    const handleScroll = () => {
+      const hero = document.getElementById('section-hero');
+      const threshold = hero ? hero.offsetHeight * 0.5 : 280;
+      if (window.scrollY < threshold) {
+        lastActiveRef.current = null;
+        setVisible(false);
+        if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    };
   }, []);
 
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  const activeSection = SECTIONS.find((s) => s.id === activeId);
 
   return (
-    <nav
-      aria-label="Scroll section navigator"
-      className={`fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-4 transition-all duration-300 ${
-        showNav ? 'opacity-100 translate-x-0 pointer-events-auto' : 'opacity-0 translate-x-4 pointer-events-none'
+    <div
+      aria-live="polite"
+      className={`fixed right-3 sm:right-6 top-24 sm:top-28 z-40 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        visible && activeSection
+          ? 'opacity-100 translate-x-0'
+          : 'opacity-0 translate-x-6'
       }`}
     >
-      {/* Vertical connecting line */}
-      <span className="pointer-events-none absolute top-2 bottom-2 left-1/2 -translate-x-1/2 w-[1.5px] bg-[#2C1810]/25" />
-
-      {SECTIONS.map((sec) => {
-        const isActive = activeId === sec.id;
-        return (
-          <button
-            key={sec.id}
-            type="button"
-            onClick={() => scrollTo(sec.id)}
-            aria-label={`${sec.num} - ${sec.label}`}
-            className="group relative flex items-center justify-center w-5 h-5 focus:outline-none"
-          >
-            {/* Floating Label Pill (left of dot) */}
-            <span
-              className={`absolute right-7 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 ${
-                isActive
-                  ? 'opacity-100 translate-x-0 bg-[#2C1810]/90 text-[#F5D778] border border-[#C9A84C]/50 shadow-md'
-                  : 'opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 bg-[#2C1810]/85 text-white'
-              }`}
-            >
-              {sec.num} - {sec.label}
-            </span>
-
-            {/* Hollow Ring -> Filled Gold Active Dot */}
-            <span
-              className={`relative z-10 block rounded-full transition-all duration-300 ${
-                isActive
-                  ? 'w-3.5 h-3.5 bg-[#C9A84C] border-2 border-[#F5D778] shadow-[0_0_12px_rgba(201,168,76,0.65)]'
-                  : 'w-2.5 h-2.5 bg-white border-[1.5px] border-[#2C1810]/45 group-hover:border-[#C9A84C]'
-              }`}
-            />
-          </button>
-        );
-      })}
-    </nav>
+      {activeSection && (
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2C1810]/92 backdrop-blur-sm text-[#F5D778] border border-[#C9A84C]/60 shadow-[0_8px_24px_-6px_rgba(44,24,16,0.45)] text-[10px] sm:text-xs font-bold tracking-wider whitespace-nowrap">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#C9A84C]" />
+          {activeSection.num} - {activeSection.label}
+        </span>
+      )}
+    </div>
   );
 }
