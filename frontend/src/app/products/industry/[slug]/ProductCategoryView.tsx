@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { getIndustryCategoryProducts } from '@/lib/api';
+import { getIndustryCategoryProducts, getProducts } from '@/lib/api';
 
 interface Product {
   id: number;
@@ -37,7 +37,43 @@ export default function ProductCategoryView({ category, searchParams }: Props) {
     async function fetchProducts() {
       setLoading(true);
       try {
-        const data = await getIndustryCategoryProducts(category.id);
+        let data: Product[] = await getIndustryCategoryProducts(category.id).catch(() => []);
+
+        if (!data || data.length === 0) {
+          const slug = (category.slug || '').toLowerCase();
+          if (slug.includes('bakery') || slug.includes('pastry')) {
+            const res = await getProducts({ category: 'showcase', limit: 24 }).catch(() => ({ items: [] }));
+            data = res.items || [];
+          } else if (slug.includes('coffee') || slug.includes('dessert')) {
+            const [sc, bar, ice] = await Promise.all([
+              getProducts({ category: 'showcase', limit: 16 }).catch(() => ({ items: [] })),
+              getProducts({ category: 'bar-system', limit: 12 }).catch(() => ({ items: [] })),
+              getProducts({ category: 'icemaker', limit: 12 }).catch(() => ({ items: [] })),
+            ]);
+            const merged = [...(sc.items || []), ...(bar.items || []), ...(ice.items || [])];
+            const seen = new Set<number>();
+            data = merged.filter((p: any) => {
+              if (seen.has(p.id)) return false;
+              seen.add(p.id);
+              return true;
+            });
+          } else if (slug.includes('retail') || slug.includes('supermarket')) {
+            const res = await getProducts({ category: 'showcase', limit: 50 }).catch(() => ({ items: [] }));
+            const all = res.items || [];
+            const openUnits = all.filter((p: any) => {
+              const text = `${p.name || ''} ${p.slug || ''}`.toLowerCase();
+              return (
+                text.includes('open') ||
+                text.includes('multideck') ||
+                text.includes('island') ||
+                text.includes('grab') ||
+                /\boi\b/.test(text)
+              );
+            });
+            data = openUnits.length > 0 ? openUnits : all;
+          }
+        }
+
         setProducts(data);
       } catch (error) {
         console.error('Error fetching products:', error);
@@ -48,7 +84,7 @@ export default function ProductCategoryView({ category, searchParams }: Props) {
     }
 
     fetchProducts();
-  }, [category.id]);
+  }, [category.id, category.slug]);
 
   return (
     <div className="min-h-screen bg-white font-sans text-neutral-900">
