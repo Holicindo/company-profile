@@ -208,6 +208,67 @@ export function AboutView({ initialData }: AboutViewProps) {
         </div>
       </div>
 
+      {/* Layanan Teknis Profesional (Integrated from Services) */}
+      <div className="bg-white border-t border-neutral-200 py-10 sm:py-20">
+        <div className="container-wide">
+          <div className="max-w-3xl mb-6 sm:mb-12">
+            <p className="text-[#C9A84C] font-black text-xs sm:text-sm uppercase tracking-[0.25em] mb-2">
+              {t('LAYANAN PURNA JUAL', 'AFTER-SALES SERVICE')}
+            </p>
+            <h2 className="text-xl sm:text-4xl font-bold text-[#2C1810] tracking-tight mb-2 sm:mb-4">
+              {t('Layanan Teknis Profesional', 'Professional Technical Services')}
+            </h2>
+            <p className="text-neutral-600 text-xs sm:text-base leading-relaxed">
+              {t(
+                'Tim teknisi berpengalaman kami siap memberikan solusi menyeluruh, mulai dari instalasi awal hingga perbaikan darurat untuk memastikan produktivitas dapur komersial Anda tidak terhambat.',
+                'Our experienced technician team is ready to provide comprehensive solutions, from initial installation to emergency repairs to ensure your commercial kitchen productivity remains unhindered.'
+              )}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-8">
+            <div className="bg-dark-metallic text-white border border-[#C9A84C]/30 rounded-xl p-5 sm:p-8">
+              <span className="text-[11px] font-bold tracking-[0.2em] text-[#C9A84C] uppercase block mb-2">01</span>
+              <h3 className="font-bold text-white text-base sm:text-lg mb-2 sm:mb-3">
+                {t('Instalasi & Pelatihan', 'Installation & Training')}
+              </h3>
+              <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+                {t(
+                  'Instalasi unit mesin secara presisi sesuai standar pabrik. Kami juga memberikan pelatihan operasional dasar bagi staf Anda untuk meminimalisir kesalahan penggunaan (human error).',
+                  'Precision machine unit installation according to factory standards. We also provide basic operational training for your staff to minimize human error.'
+                )}
+              </p>
+            </div>
+
+            <div className="bg-dark-metallic text-white border border-[#C9A84C]/30 rounded-xl p-5 sm:p-8">
+              <span className="text-[11px] font-bold tracking-[0.2em] text-[#C9A84C] uppercase block mb-2">02</span>
+              <h3 className="font-bold text-white text-base sm:text-lg mb-2 sm:mb-3">
+                {t('Garansi & Suku Cadang', 'Warranty & Spare Parts')}
+              </h3>
+              <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+                {t(
+                  'Ketenangan pikiran dengan garansi resmi. Kami menjamin ketersediaan suku cadang asli (original spare parts) untuk penggantian komponen secara cepat dan akurat.',
+                  'Peace of mind with official warranty. We guarantee the availability of original spare parts for fast and accurate component replacement.'
+                )}
+              </p>
+            </div>
+
+            <div className="bg-dark-metallic text-white border border-[#C9A84C]/30 rounded-xl p-5 sm:p-8">
+              <span className="text-[11px] font-bold tracking-[0.2em] text-[#C9A84C] uppercase block mb-2">03</span>
+              <h3 className="font-bold text-white text-base sm:text-lg mb-2 sm:mb-3">
+                {t('Maintenance & Perbaikan', 'Maintenance & Repair')}
+              </h3>
+              <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+                {t(
+                  'Layanan perbaikan darurat dan perawatan berkala (preventive maintenance) untuk menjaga performa mesin tetap di kondisi puncak dan memperpanjang usia pakai aset Anda.',
+                  'Emergency repair services and preventive maintenance to keep machine performance at peak condition and extend the lifespan of your assets.'
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <ClientsMarquee />
     </div>
   );

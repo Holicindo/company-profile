@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import { MainHero } from '@/components/home/MainHero';
 import { HeroSection } from '@/components/home/HeroSection';
 import { ProductCategoriesSection } from '@/components/home/ProductCategoriesSection';
+import { CustomDesignSection } from '@/components/home/CustomDesignSection';
 import { FeaturedProductsSection } from '@/components/home/FeaturedProductsSection';
 import { WhyChooseUsSection } from '@/components/home/WhyChooseUsSection';
 import { ClientsMarquee } from '@/components/home/ClientsMarquee';
 import { ProjectsSection } from '@/components/home/ProjectsSection';
+import { ScrollProgressNav } from '@/components/home/ScrollProgressNav';
 import { getProductCategories, getFeaturedProducts, getFeaturedPortfolio, getPageBySlug } from '@/lib/api';
 import { generatePageMetadata } from '@/lib/seo';
 
@@ -39,13 +41,23 @@ export default async function HomePage() {
   const { categories, featuredProducts, portfolio, sections } = await getData();
   return (
     <>
-      <MainHero initialData={sections?.mainHero} />
-      <HeroSection initialData={sections?.heroSection} />
-
-      <ProductCategoriesSection categories={categories} customData={sections?.productCategories} />
+      <ScrollProgressNav />
+      <div id="section-hero">
+        <MainHero initialData={sections?.mainHero} heroData={sections?.heroSection} />
+      </div>
+      <div id="section-categories">
+        <ProductCategoriesSection categories={categories} customData={sections?.productCategories} />
+      </div>
+      <div id="section-custom">
+        <CustomDesignSection initialData={sections?.customDesign} />
+      </div>
       <FeaturedProductsSection products={featuredProducts} />
-      <WhyChooseUsSection initialData={sections?.whyChooseUs} />
-      <ProjectsSection projects={portfolio} />
+      <div id="section-why">
+        <WhyChooseUsSection initialData={sections?.whyChooseUs} />
+      </div>
+      <div id="section-projects">
+        <ProjectsSection projects={portfolio} />
+      </div>
     </>
   );
 }

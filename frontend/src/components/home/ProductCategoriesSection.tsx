@@ -1,8 +1,9 @@
 'use client';
 
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ProductCategory } from '@/types';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -21,6 +22,23 @@ interface ProductCategoriesSectionProps {
 
 export function ProductCategoriesSection({ categories, customData }: ProductCategoriesSectionProps) {
   const { t } = useLanguage();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!stageRef.current) return;
+      const rect = stageRef.current.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+      setScrollProgress(progress);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const fallback = [
     {
@@ -77,37 +95,143 @@ export function ProductCategoriesSection({ categories, customData }: ProductCate
     customData?.subtitleEn || 'If you are looking for showcase units for restaurant, bakery, hotel, or food factory needs that require special specifications (not standard household sizes), PT Holicindo products could be the right choice.'
   );
 
+  useEffect(() => {
+    if (isPaused || display.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % display.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [isPaused, display.length]);
+
   return (
-    <section className="relative py-8 sm:py-16 bg-white border-b border-neutral-200">
+    <section className="relative py-8 sm:py-12 bg-white overflow-x-hidden">
       <div className="container-wide">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 sm:gap-6 mb-5 sm:mb-16 border-b border-neutral-200 pb-4 sm:pb-8">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 sm:gap-6 mb-5 sm:mb-10 pb-2 sm:pb-4">
           <div>
             <p className="text-[#C9A84C] font-black text-xs sm:text-sm uppercase tracking-[0.25em] mb-1.5 sm:mb-4">{t('Kategori Produk', 'Product Categories')}</p>
-            <h2 className="text-xl sm:text-4xl lg:text-5xl font-light tracking-tight text-black">{sectionTitle}</h2>
+            <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-black">{sectionTitle}</h2>
             <p className="text-xs sm:text-base text-neutral-600 font-light mt-2 sm:mt-4 max-w-2xl leading-relaxed">
               {sectionSubtitle}
             </p>
           </div>
-          <Link href="/products" className="inline-flex items-center gap-2 sm:gap-3 text-[10px] sm:text-[11px] text-black font-bold uppercase tracking-widest hover:gap-4 transition-all self-start md:self-auto pt-1">
-            {t('Lihat Semua', 'View All')} <ArrowRight size={14} strokeWidth={1.75} />
+          <Link href="/products" className="inline-flex items-center gap-2 sm:gap-3 text-[10px] sm:text-[11px] text-[#C9A84C] hover:text-black font-bold uppercase tracking-widest hover:gap-4 transition-all self-start md:self-auto pt-1">
+            {t('Lihat Semua', 'View All')} <ArrowRight size={14} strokeWidth={2} />
           </Link>
         </div>
-        <div className={`flex overflow-x-auto scrollbar-hide snap-x snap-mandatory md:grid ${display.length === 4 ? 'md:grid-cols-4' : display.length === 2 ? 'md:grid-cols-2' : display.length === 1 ? 'md:grid-cols-1' : 'md:grid-cols-3'} gap-3 sm:gap-6 pb-3 md:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0`}>
-          {display.map((cat: any) => (
-            <Link key={cat.slug} href={`/products/category/${cat.slug}`} className="group relative flex-shrink-0 w-[78vw] sm:w-[60vw] md:w-auto snap-center overflow-hidden h-64 sm:h-96 rounded-2xl md:rounded-none bg-white transition-all duration-500 border border-neutral-200 hover:border-neutral-300 hover:shadow-lg active:scale-[0.99]">
-              {cat.imageUrl
-                ? <Image src={cat.imageUrl} alt={cat.name} fill className="object-contain p-1 pb-16 sm:p-4 sm:pb-20 scale-110 md:scale-100 group-hover:scale-105 transition-all duration-700" sizes="(max-width: 768px) 100vw, 33vw" unoptimized />
-                : <div className="absolute inset-0 bg-neutral-100" />}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 via-40% to-transparent pointer-events-none" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8 transform sm:group-hover:-translate-y-2 transition-transform duration-500">
-                <h3 className="text-white text-xl sm:text-3xl font-light mb-1 sm:mb-2 tracking-tight">{cat.name.replace(/&amp;/g, '&')}</h3>
-                {cat.description && <p className="text-neutral-200 sm:text-neutral-300 text-xs sm:text-sm font-light line-clamp-2">{cat.description}</p>}
-                <div className="flex items-center gap-1.5 sm:gap-2 text-white text-[9px] sm:text-[10px] font-bold mt-3 sm:mt-6 uppercase tracking-widest opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-500 transform translate-y-0 sm:translate-y-4 sm:group-hover:translate-y-0">
-                  {t('Eksplorasi', 'Explore')} <ArrowRight size={13} strokeWidth={1.5} />
+        {/* ── Compact 3D Orbital Showcase Stage (No Heavy Box BG) ── */}
+        <div
+          ref={stageRef}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="relative py-4 sm:py-6"
+        >
+          {/* Subtle Orbital Ring */}
+          <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto w-[420px] sm:w-[700px] h-[420px] sm:h-[700px] rounded-full border border-[#C9A84C]/20" />
+
+          {display.length > 0 && (() => {
+            const safeIdx = activeIndex % display.length;
+            const active = display[safeIdx];
+            const activeName = (active?.name || '').replace(/&amp;/g, '&');
+
+            return (
+              <div className="relative z-10 flex flex-col items-center">
+                {/* Big Background Typography - Exact Canva Linear Gradient 180deg Above Unit Top */}
+                <div className="pointer-events-none select-none text-center pt-6 sm:pt-16 -mb-1 sm:-mb-4 lg:-mb-6 relative z-0 w-full">
+                  <span
+                    className="inline-block whitespace-nowrap text-[clamp(1.75rem,5.2vw,4.75rem)] font-black uppercase tracking-tight bg-clip-text text-transparent leading-none scale-y-[1.85] origin-bottom"
+                    style={{
+                      backgroundImage: 'linear-gradient(180deg, #000000, #050200, #bfbcb9, #ffffff)',
+                    }}
+                  >
+                    {activeName}
+                  </span>
+                </div>
+
+                {/* 3D Center Stage - Compact on Mobile, Large on Desktop */}
+                <div className="relative w-full max-w-6xl h-56 sm:h-[420px] lg:h-[480px] flex items-center justify-center [perspective:1100px] z-10">
+                  {display.map((cat: any, idx: number) => {
+                    let offset = idx - safeIdx;
+                    if (offset > display.length / 2) offset -= display.length;
+                    if (offset < -display.length / 2) offset += display.length;
+                    const isCenter = offset === 0;
+                    const isSide = Math.abs(offset) === 1;
+                    const clampedOffset = isCenter ? 0 : offset > 0 ? 1 : -1;
+                    const translateX = isSide ? offset * 82 : clampedOffset * 135;
+                    const translateZ = isCenter ? 90 : isSide ? -110 : -220;
+                    const rotateY = (isSide ? offset : clampedOffset) * -18;
+                    const scale = isCenter ? 1.32 : isSide ? 0.78 : 0.52;
+                    const opacity = isCenter ? 1 : isSide ? 0.7 : 0;
+
+                    return (
+                      <button
+                        key={cat.slug}
+                        type="button"
+                        onClick={() => isSide && setActiveIndex(idx)}
+                        aria-label={cat.name}
+                        className="absolute w-52 h-52 sm:w-[400px] sm:h-[400px] lg:w-[480px] lg:h-[480px] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none will-change-transform"
+                        style={{
+                          transform: `translateX(${translateX}%) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
+                          opacity,
+                          pointerEvents: isCenter || isSide ? 'auto' : 'none',
+                          zIndex: isCenter ? 20 : isSide ? 10 : 1,
+                        }}
+                      >
+                        {cat.imageUrl ? (
+                          <Image
+                            src={cat.imageUrl}
+                            alt={cat.name}
+                            fill
+                            className={`object-contain transition-all duration-700 ${isCenter ? 'float-3d-stage' : ''
+                              }`}
+                            sizes="(max-width: 640px) 240px, 380px"
+                            unoptimized
+                          />
+                        ) : (
+                          <div className="w-full h-full rounded-2xl bg-neutral-100 border border-neutral-200" />
+                        )}
+                      </button>
+                    );
+                  })}
+
+                  {/* Prev / Next Controls */}
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex((prev) => (prev - 1 + display.length) % display.length)}
+                    aria-label="Sebelumnya"
+                    className="absolute left-0 sm:left-2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white border border-neutral-300 text-neutral-800 hover:border-black hover:text-black shadow-md flex items-center justify-center transition-colors"
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex((prev) => (prev + 1) % display.length)}
+                    aria-label="Berikutnya"
+                    className="absolute right-0 sm:right-2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white border border-neutral-300 text-neutral-800 hover:border-black hover:text-black shadow-md flex items-center justify-center transition-colors"
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </div>
+
+                {/* Active Category Info & CTA */}
+                <div className="text-center max-w-xl mx-auto mt-3 sm:mt-4">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-neutral-900 tracking-tight mb-1">
+                    {activeName}
+                  </h3>
+                  {active?.description && (
+                    <p className="text-neutral-600 text-xs sm:text-sm font-light leading-relaxed mb-4">
+                      {active.description}
+                    </p>
+                  )}
+                  <Link
+                    href={`/products/category/${active?.slug}`}
+                    className="btn-gold-shimmer inline-flex items-center gap-2 px-7 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all duration-300 hover:scale-105 active:scale-95"
+                  >
+                    {t('Eksplorasi Unit', 'Explore Units')} <ArrowRight size={14} />
+                  </Link>
                 </div>
               </div>
-            </Link>
-          ))}
+            );
+          })()}
         </div>
       </div>
     </section>
