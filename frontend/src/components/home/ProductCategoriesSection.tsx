@@ -110,7 +110,7 @@ export function ProductCategoriesSection({ categories, customData }: ProductCate
           <div>
             <p className="text-[#C9A84C] font-black text-xs sm:text-sm uppercase tracking-[0.25em] mb-1.5 sm:mb-4">{t('Kategori Produk', 'Product Categories')}</p>
             <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-black">{sectionTitle}</h2>
-            <p className="text-xs sm:text-base text-neutral-600 font-light mt-2 sm:mt-4 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-base text-neutral-700 font-normal mt-2 sm:mt-4 max-w-2xl leading-relaxed">
               {sectionSubtitle}
             </p>
           </div>
@@ -118,13 +118,18 @@ export function ProductCategoriesSection({ categories, customData }: ProductCate
             {t('Lihat Semua', 'View All')} <ArrowRight size={14} strokeWidth={2} />
           </Link>
         </div>
-        {/* ── Compact 3D Orbital Showcase Stage (No Heavy Box BG) ── */}
-        <div
-          ref={stageRef}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          className="relative py-4 sm:py-6"
-        >
+      </div>
+      {/* ── Compact 3D Orbital Showcase Stage (Full-Width Subtle Warm Brown Tint) ── */}
+      <div
+        ref={stageRef}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        className="relative w-full py-6 sm:py-10 px-4 sm:px-8 overflow-hidden"
+        style={{
+          background: 'linear-gradient(180deg, #FCFBF9 0%, #F7F3EC 55%, #F0E8DC 100%)',
+        }}
+      >
+        <div className="container-wide relative">
           {/* Subtle Orbital Ring */}
           <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto w-[420px] sm:w-[700px] h-[420px] sm:h-[700px] rounded-full border border-[#C9A84C]/20" />
 
@@ -135,18 +140,6 @@ export function ProductCategoriesSection({ categories, customData }: ProductCate
 
             return (
               <div className="relative z-10 flex flex-col items-center">
-                {/* Big Background Typography - Exact Canva Linear Gradient 180deg Above Unit Top */}
-                <div className="pointer-events-none select-none text-center pt-6 sm:pt-16 -mb-1 sm:-mb-4 lg:-mb-6 relative z-0 w-full">
-                  <span
-                    className="inline-block whitespace-nowrap text-[clamp(1.05rem,4.6vw,4.75rem)] font-black uppercase tracking-tight bg-clip-text text-transparent leading-none scale-y-[1.85] origin-bottom"
-                    style={{
-                      backgroundImage: 'linear-gradient(180deg, #000000, #050200, #bfbcb9, #ffffff)',
-                    }}
-                  >
-                    {activeName}
-                  </span>
-                </div>
-
                 {/* 3D Center Stage - Compact on Mobile, Large on Desktop */}
                 <div className="relative w-full max-w-6xl h-56 sm:h-[420px] lg:h-[480px] flex items-center justify-center [perspective:1100px] z-10">
                   {display.map((cat: any, idx: number) => {
@@ -214,11 +207,11 @@ export function ProductCategoriesSection({ categories, customData }: ProductCate
 
                 {/* Active Category Info & CTA */}
                 <div className="text-center max-w-xl mx-auto mt-3 sm:mt-4">
-                  <h3 className="text-xl sm:text-2xl font-semibold text-neutral-900 tracking-tight mb-1">
+                  <h3 className="text-xl sm:text-3xl font-bold text-neutral-900 tracking-tight mb-1.5">
                     {activeName}
                   </h3>
                   {active?.description && (
-                    <p className="text-neutral-600 text-xs sm:text-sm font-light leading-relaxed mb-4">
+                    <p className="text-neutral-700 text-xs sm:text-sm font-normal leading-relaxed mb-4">
                       {active.description}
                     </p>
                   )}

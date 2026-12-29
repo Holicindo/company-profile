@@ -104,8 +104,8 @@ export function MainHero({ initialData, heroData }: MainHeroProps) {
           </p>
           <p className="text-[11px] sm:text-base lg:text-lg text-neutral-200 font-light leading-relaxed max-w-xs sm:max-w-2xl mx-auto mb-4 sm:mb-8">
             {t(
-              heroData?.descriptionId || heroData?.description || 'Display showcase custom, kulkas komersial, mesin es, dan sistem bar — dirancang khusus untuk operasional komersial Anda.',
-              heroData?.descriptionEn || heroData?.description || 'Custom display showcases, commercial chillers, ice machines, and bar systems — engineered for your commercial operations.'
+              heroData?.descriptionId || heroData?.description || 'Display Showcase Custom, Kulkas Komersial, Mesin Es, Dan Sistem Bar — Dirancang Khusus Untuk Operasional Komersial Anda.',
+              heroData?.descriptionEn || heroData?.description || 'Custom Display Showcases, Commercial Chillers, Ice Machines, And Bar Systems — Engineered For Your Commercial Operations.'
             )}
           </p>
 
@@ -118,19 +118,6 @@ export function MainHero({ initialData, heroData }: MainHeroProps) {
             {t('Tonton Video', 'Watch Video')}
           </button>
         </div>
-      </div>
-
-      {/* Slide Indicators */}
-      <div className="absolute bottom-5 sm:bottom-10 left-0 right-0 z-10 flex justify-center gap-1.5 sm:gap-3">
-        {heroSlides.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => setCurrentSlide(idx)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${idx === currentSlide ? 'w-8 sm:w-10 bg-white' : 'w-2 bg-white/40 hover:bg-white/60'
-              }`}
-            aria-label={`Go to slide ${idx + 1}`}
-          />
-        ))}
       </div>
     </section>
 
