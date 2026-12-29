@@ -138,7 +138,7 @@ export function ProductCategoriesSection({ categories, customData }: ProductCate
                 {/* Big Background Typography - Exact Canva Linear Gradient 180deg Above Unit Top */}
                 <div className="pointer-events-none select-none text-center pt-6 sm:pt-16 -mb-1 sm:-mb-4 lg:-mb-6 relative z-0 w-full">
                   <span
-                    className="inline-block whitespace-nowrap text-[clamp(1.75rem,5.2vw,4.75rem)] font-black uppercase tracking-tight bg-clip-text text-transparent leading-none scale-y-[1.85] origin-bottom"
+                    className="inline-block whitespace-nowrap text-[clamp(1.05rem,4.6vw,4.75rem)] font-black uppercase tracking-tight bg-clip-text text-transparent leading-none scale-y-[1.85] origin-bottom"
                     style={{
                       backgroundImage: 'linear-gradient(180deg, #000000, #050200, #bfbcb9, #ffffff)',
                     }}

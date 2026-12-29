@@ -112,28 +112,7 @@ export function ProjectsView({ data, page }: { data: any; page: number }) {
       {/* ── Album Showcase & Gallery Section ── */}
       <div className="container-wide py-6 sm:py-12 md:py-16">
         {data.items.length > 0 ? (
-          <>
-            <ProjectGallery projects={data.items} />
-
-            {data.totalPages > 1 && (
-              <div className="flex justify-center gap-2 mt-8 sm:mt-16 border-t border-neutral-200 pt-6 sm:pt-8">
-                {Array.from({ length: data.totalPages }, (_, i) => i + 1)
-                  .filter((p: number) => Math.abs(p - page) <= 2)
-                  .map((p: number) => (
-                    <Link
-                      key={p}
-                      href={`/projects?page=${p}`}
-                      className={`w-10 h-10 flex items-center justify-center text-xs font-bold transition-colors ${p === page
-                        ? 'bg-[#2C1810] text-white border border-[#2C1810]'
-                        : 'bg-white border border-neutral-200 text-neutral-600 hover:border-[#2C1810] hover:text-[#2C1810]'
-                        }`}
-                    >
-                      {p}
-                    </Link>
-                  ))}
-              </div>
-            )}
-          </>
+          <ProjectGallery projects={data.items} />
         ) : (
           <div className="text-center py-24 bg-[#F4F8F9] border border-neutral-200">
             <Building2 size={40} className="text-neutral-400 mx-auto mb-4" />
