@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -8,14 +8,10 @@ import {
   ChevronRight,
   Building2,
   ExternalLink,
-  Calendar,
-  User,
-  MapPin,
   FileText,
   ArrowRight,
 } from 'lucide-react';
 import type { Portfolio } from '@/types';
-import { sanitizeProjectDescription } from '@/lib/content-parser';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface ProjectGalleryProps {
@@ -23,148 +19,16 @@ interface ProjectGalleryProps {
 }
 
 export function ProjectGallery({ projects }: ProjectGalleryProps) {
-  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
-  const [showAllMobile, setShowAllMobile] = useState(false);
+  const [deckIndex, setDeckIndex] = useState(0);
   const { t } = useLanguage();
 
-  const featuredProjects = projects.slice(0, 5);
-
-  useEffect(() => {
-    if (featuredProjects.length <= 1) return;
-    const timer = setInterval(() => {
-      setActiveSlideIndex((prev) => (prev + 1) % featuredProjects.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [featuredProjects.length]);
-
-  const nextSlide = () => setActiveSlideIndex((prev) => (prev + 1) % featuredProjects.length);
-  const prevSlide = () => setActiveSlideIndex((prev) => (prev - 1 + featuredProjects.length) % featuredProjects.length);
-
-  const active = featuredProjects[activeSlideIndex];
+  const nextDeck = () => setDeckIndex((prev) => (prev + 1) % projects.length);
+  const prevDeck = () => setDeckIndex((prev) => (prev - 1 + projects.length) % projects.length);
 
   return (
     <div className="space-y-12 sm:space-y-20">
 
-      {/* ── 1. SPOTLIGHT CAROUSEL (Side-by-side / Memanjang ke samping di mobile & desktop) ── */}
-      {featuredProjects.length > 0 && (
-        <div className="bg-[#2C1810] overflow-hidden shadow-2xl">
-          <div className="grid grid-cols-12 min-h-0 lg:min-h-[460px]">
-
-            {/* Image Side - 5 cols mobile, 7 cols desktop */}
-            <div className="col-span-5 sm:col-span-6 lg:col-span-7 relative min-h-[180px] sm:min-h-[280px] lg:min-h-full bg-neutral-900 overflow-hidden">
-              {featuredProjects.map((p, idx) => (
-                <div
-                  key={p.id}
-                  className="absolute inset-0 transition-opacity duration-700"
-                  style={{ opacity: idx === activeSlideIndex ? 1 : 0, zIndex: idx === activeSlideIndex ? 1 : 0 }}
-                >
-                  {p.imageUrl ? (
-                    <Image
-                      src={p.imageUrl}
-                      alt={p.title}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      unoptimized
-                      priority={idx === 0}
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <Building2 size={64} className="text-white/10" />
-                    </div>
-                  )}
-                  {/* Mobile bottom subtle gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2C1810]/70 via-transparent to-transparent lg:hidden" />
-                </div>
-              ))}
-
-              {/* Counter */}
-              <div className="absolute top-2 left-2 sm:top-5 sm:left-5 z-10 px-2 py-1 sm:px-3 sm:py-1.5 bg-black/60 backdrop-blur-sm text-[9px] sm:text-[11px] font-bold tracking-widest text-white border border-white/15">
-                0{activeSlideIndex + 1} / 0{featuredProjects.length}
-              </div>
-
-              {/* Nav Arrows */}
-              <div className="absolute bottom-2 right-2 sm:bottom-5 sm:right-5 z-10 flex gap-1.5 sm:gap-2">
-                <button onClick={prevSlide} aria-label="Sebelumnya"
-                  className="w-7 h-7 sm:w-9 sm:h-9 bg-black/60 hover:bg-white hover:text-[#2C1810] text-white flex items-center justify-center transition-all border border-white/20 backdrop-blur-sm">
-                  <ChevronLeft size={13} className="sm:w-4 sm:h-4" />
-                </button>
-                <button onClick={nextSlide} aria-label="Selanjutnya"
-                  className="w-7 h-7 sm:w-9 sm:h-9 bg-black/60 hover:bg-white hover:text-[#2C1810] text-white flex items-center justify-center transition-all border border-white/20 backdrop-blur-sm">
-                  <ChevronRight size={13} className="sm:w-4 sm:h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Info Side - 7 cols mobile, 5 cols desktop */}
-            <div className="col-span-7 sm:col-span-6 lg:col-span-5 p-3.5 sm:p-8 lg:p-10 xl:p-12 flex flex-col justify-between text-white">
-              <div>
-                <span className="inline-block px-2 py-0.5 sm:px-3 sm:py-1 bg-white/10 border border-white/15 text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/80 mb-2 sm:mb-5">
-                  {t('Proyek Unggulan', 'Featured Project')}
-                </span>
-
-                <h2 className="text-xs sm:text-xl lg:text-2xl xl:text-3xl font-bold tracking-tight text-white mb-1.5 sm:mb-5 leading-tight sm:leading-snug line-clamp-2">
-                  {active?.title}
-                </h2>
-
-                <div className="space-y-1 sm:space-y-2.5 mb-2 sm:mb-5">
-                  {active?.clientName && (
-                    <div className="flex items-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-xs text-neutral-300">
-                      <User size={11} className="text-white/50 flex-shrink-0 sm:w-[13px] sm:h-[13px]" />
-                      <span className="truncate">{active.clientName}</span>
-                    </div>
-                  )}
-                  {active?.location && (
-                    <div className="flex items-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-xs text-neutral-300">
-                      <MapPin size={11} className="text-white/50 flex-shrink-0 sm:w-[13px] sm:h-[13px]" />
-                      <span className="truncate">{active.location}</span>
-                    </div>
-                  )}
-                  {active?.projectDate && (
-                    <div className="flex items-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-xs text-neutral-300">
-                      <Calendar size={11} className="text-white/50 flex-shrink-0 sm:w-[13px] sm:h-[13px]" />
-                      <span>{new Date(active.projectDate).getFullYear()}</span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="hidden sm:block w-8 h-px bg-white/20 mb-4" />
-
-                <p className="hidden sm:block text-neutral-300 text-sm leading-relaxed line-clamp-4 text-justify">
-                  {sanitizeProjectDescription(active?.description, active?.title, active?.clientName)}
-                </p>
-              </div>
-
-              <div className="pt-2 sm:pt-6 border-t border-white/10 flex items-center justify-between mt-auto">
-                <Link
-                  href={`/projects/${active?.slug}`}
-                  className="inline-flex items-center gap-1 sm:gap-2 text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-white/80 hover:text-white transition-colors"
-                >
-                  <span className="truncate">{t('Lihat Proyek', 'View Project')}</span> <ExternalLink size={11} className="sm:w-[13px] sm:h-[13px]" />
-                </Link>
-
-                <div className="flex gap-1 sm:gap-1.5">
-                  {featuredProjects.map((_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setActiveSlideIndex(i)}
-                      aria-label={`Slide ${i + 1}`}
-                      className="h-1 sm:h-1.5 rounded-full transition-all duration-300"
-                      style={{
-                        width: i === activeSlideIndex ? '16px' : '5px',
-                        backgroundColor: i === activeSlideIndex ? 'white' : 'rgba(255,255,255,0.3)',
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      )}
-
-      {/* ── 2. GALLERY GRID ── */}
+      {/* ── 1. GALLERY GRID ── */}
       <div>
         <div className="mb-6 sm:mb-10 pb-4 sm:pb-5 border-b border-neutral-200 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-3">
           <div>
@@ -181,82 +45,137 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
         </div>
 
         {projects.length > 0 ? (
-          <>
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
-              {projects.map((p, idx) => (
-                <div
-                  key={p.id}
-                  className={`group bg-white border border-[#C9A84C] hover:border-[#C9A84C] hover:shadow-lg transition-all duration-300 flex-col overflow-hidden ${
-                    idx >= 6 && !showAllMobile ? 'hidden sm:flex' : 'flex'
-                  }`}
-                >
-                  {/* Thumbnail */}
-                  <Link
-                    href={`/projects/${p.slug}`}
-                    className="relative overflow-hidden block h-24 sm:h-[220px]"
+          <div className="relative py-6 sm:py-10 overflow-hidden">
+            {/* 3D Curved Pill Deck Stage */}
+            <div
+              className="relative h-[280px] sm:h-[380px] md:h-[420px] flex items-center justify-center"
+              style={{ perspective: '1400px' }}
+            >
+              {projects.map((p, idx) => {
+                const total = projects.length;
+                let offset = idx - deckIndex;
+                // Wrap around for smooth circular feel
+                if (offset > total / 2) offset -= total;
+                if (offset < -total / 2) offset += total;
+
+                const abs = Math.abs(offset);
+                const isHidden = abs > 2;
+                const isCenter = offset === 0;
+                const clampedOffset = Math.max(-3, Math.min(3, offset));
+                const translateX = clampedOffset * 58; // percentage spacing
+                const rotateY = clampedOffset * -22;
+                const scale = isCenter ? 1 : abs === 1 ? 0.82 : abs === 2 ? 0.66 : 0.54;
+                const opacity = isCenter ? 1 : abs === 1 ? 0.78 : abs === 2 ? 0.35 : 0;
+                const zIndex = isHidden ? 0 : 30 - abs * 10;
+
+                return (
+                  <div
+                    key={p.id}
+                    onClick={() => {
+                      if (!isCenter && !isHidden) setDeckIndex(idx);
+                    }}
+                    className={`absolute w-[78%] sm:w-[58%] md:w-[50%] max-w-[580px] aspect-[16/10] rounded-[36px] overflow-hidden border ${isCenter
+                        ? 'border-[#C9A84C] shadow-[0_28px_60px_-18px_rgba(44,24,16,0.48)]'
+                        : 'border-white/40 shadow-[0_18px_36px_-18px_rgba(44,24,16,0.3)] cursor-pointer'
+                      }`}
+                    style={{
+                      transform: `translate3d(${translateX}%, 0, 0) scale(${scale}) rotateY(${rotateY}deg)`,
+                      opacity,
+                      zIndex,
+                      pointerEvents: isHidden ? 'none' : 'auto',
+                      willChange: 'transform, opacity',
+                      backfaceVisibility: 'hidden',
+                      WebkitBackfaceVisibility: 'hidden',
+                      transition: 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    }}
                   >
                     {p.imageUrl ? (
                       <Image
                         src={p.imageUrl}
                         alt={p.title}
                         fill
-                        className="object-cover group-hover:scale-103 transition-transform duration-500"
-                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover"
+                        sizes="(max-width: 640px) 80vw, 50vw"
                         unoptimized
+                        priority={abs <= 1}
+                        loading="eager"
                       />
                     ) : (
-                      <div className="absolute inset-0 bg-neutral-100 flex items-center justify-center">
-                        <Building2 size={30} className="text-neutral-300" />
+                      <div className="absolute inset-0 bg-[#2C1810] flex items-center justify-center">
+                        <Building2 size={44} className="text-white/20" />
                       </div>
                     )}
-                    {/* Hover overlay */}
-                    <div className="absolute inset-0 bg-[#2C1810]/75 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <span className="px-5 py-2 bg-white text-[#2C1810] text-[10px] font-bold tracking-widest uppercase flex items-center gap-2">
-                        {t('Lihat Proyek', 'View Project')} <ArrowRight size={14} />
-                      </span>
-                    </div>
-                  </Link>
 
-                  {/* Card body */}
-                  <div className="p-2 sm:p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      {p.clientName && (
-                        <p className="text-[8px] sm:text-[9px] font-bold text-neutral-400 uppercase tracking-[0.15em] sm:tracking-[0.2em] mb-0.5 sm:mb-2 line-clamp-1">
-                          {p.clientName}
-                        </p>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    <div className="absolute inset-0 rounded-[36px] ring-1 ring-inset ring-white/20 pointer-events-none" />
+
+                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-7 flex items-end justify-between gap-3">
+                      <div className="min-w-0">
+                        {p.clientName && (
+                          <p className="text-[9px] sm:text-[11px] font-bold text-[#E6C973] uppercase tracking-[0.2em] mb-0.5 sm:mb-1 truncate">
+                            {p.clientName}
+                          </p>
+                        )}
+                        <h3 className="font-bold text-sm sm:text-xl text-white leading-snug line-clamp-2 drop-shadow-sm">
+                          {p.title}
+                        </h3>
+                      </div>
+
+                      {isCenter && (
+                        <Link
+                          href={`/projects/${p.slug}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#C9A84C] hover:bg-[#E0BE63] text-[#2C1810] text-[10px] sm:text-[11px] font-bold uppercase tracking-widest transition-colors shadow-lg"
+                        >
+                          {t('Detail', 'Details')}
+                          <ArrowRight size={12} />
+                        </Link>
                       )}
-                      <h3 className="font-semibold text-[11px] sm:text-base text-[#2C1810] leading-snug line-clamp-2 mb-1.5 sm:mb-3">
-                        {p.title}
-                      </h3>
-                    </div>
-
-                    <div className="flex items-center justify-end pt-1.5 sm:pt-4 border-t border-neutral-100 mt-1 sm:mt-2">
-                      <Link
-                        href={`/projects/${p.slug}`}
-                        className="inline-flex items-center gap-1 sm:gap-1.5 text-[8px] sm:text-[10px] font-bold text-[#2C1810] hover:text-black uppercase tracking-widest transition-colors"
-                      >
-                        {t('Detail', 'Details')} <ArrowRight size={10} className="sm:w-3 sm:h-3" />
-                      </Link>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
-            {/* Mobile "Tampilkan Semua Proyek" Button */}
-            {projects.length > 6 && !showAllMobile && (
-              <div className="mt-4 text-center sm:hidden">
+            {/* Deck Controls */}
+            {projects.length > 1 && (
+              <div className="flex items-center justify-center gap-4 mt-4 sm:mt-6">
                 <button
                   type="button"
-                  onClick={() => setShowAllMobile(true)}
-                  className="w-full py-2.5 px-4 bg-neutral-100 hover:bg-neutral-200 border border-neutral-300 text-[#2C1810] text-[11px] font-bold uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-2"
+                  onClick={prevDeck}
+                  aria-label="Sebelumnya"
+                  className="w-10 h-10 rounded-full bg-white border border-neutral-200 hover:border-[#C9A84C] text-[#2C1810] flex items-center justify-center shadow-sm transition-colors"
                 >
-                  {t(`Tampilkan Semua Proyek (${projects.length})`, `Show All Projects (${projects.length})`)}
-                  <ChevronRight size={14} className="rotate-90" />
+                  <ChevronLeft size={18} />
+                </button>
+
+                <div className="flex items-center gap-1.5 max-w-[180px] overflow-hidden">
+                  {projects.slice(0, 12).map((p, i) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setDeckIndex(i)}
+                      aria-label={`Proyek ${i + 1}`}
+                      className="h-1.5 rounded-full transition-all duration-300"
+                      style={{
+                        width: i === deckIndex ? '20px' : '6px',
+                        backgroundColor: i === deckIndex ? '#C9A84C' : '#D4D4D4',
+                      }}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={nextDeck}
+                  aria-label="Selanjutnya"
+                  className="w-10 h-10 rounded-full bg-white border border-neutral-200 hover:border-[#C9A84C] text-[#2C1810] flex items-center justify-center shadow-sm transition-colors"
+                >
+                  <ChevronRight size={18} />
                 </button>
               </div>
             )}
-          </>
+          </div>
         ) : (
           <div className="text-center py-20 bg-neutral-50 border border-neutral-200">
             <Building2 size={36} className="text-neutral-300 mx-auto mb-3" />
@@ -267,38 +186,26 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
         )}
       </div>
 
-      {/* ── 3. E-KATALOG BANNER ── */}
-      <div className="bg-[#2C1810] p-4 sm:p-8 md:p-12 flex flex-row sm:flex-col md:flex-row items-center justify-between gap-3 sm:gap-8">
-        <div className="flex items-center sm:items-start gap-3 sm:gap-5 flex-1 min-w-0">
-          <div className="w-8 h-8 sm:w-12 sm:h-12 bg-white/10 border border-white/15 text-white flex items-center justify-center flex-shrink-0">
-            <FileText size={16} className="sm:w-[22px] sm:h-[22px]" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-[8px] sm:text-[9px] font-bold text-white/60 uppercase tracking-[0.2em] mb-0.5 sm:mb-1">
-              {t('Dokumen Resmi', 'Official Document')}
-            </p>
-            <h3 className="text-xs sm:text-lg md:text-xl font-bold text-white sm:mb-2 tracking-tight leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none">
-              {t('E-Katalog Proyek & Showcase Mesin 2026', '2026 Project E-Catalog & Machine Showcase')}
-            </h3>
-            <p className="hidden sm:block text-white/60 text-sm max-w-xl leading-relaxed">
-              {t(
-                'Dokumentasi lengkap spesifikasi unit mesin makanan, peralatan F&B, dan galeri instalasi Holicindo.',
-                'Complete documentation of food machine specs, F&B equipment, and Holicindo installation gallery.'
-              )}
-            </p>
-          </div>
-        </div>
-        <div className="flex-shrink-0">
-          <a
-            href="/catalogue-showcase-2026.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-2 sm:px-7 sm:py-3 sm:w-auto bg-white text-[#2C1810] hover:bg-white/90 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest transition-colors inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
-          >
-            <ExternalLink size={11} className="sm:w-[14px] sm:h-[14px]" /> {t('Buka PDF', 'Open PDF')}
-          </a>
-        </div>
-      </div>
+      {/* ── 3. FLOATING E-KATALOG PDF CTA ── */}
+      <a
+        href="/catalogue-showcase-2026.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t('Unduh E-Katalog PDF 2026', 'Download 2026 E-Catalog PDF')}
+        className="fixed bottom-6 right-6 z-40 group flex items-center gap-2.5 pl-3.5 pr-4 py-2.5 rounded-full bg-[#2C1810] hover:bg-[#3a2016] text-white border border-[#C9A84C]/70 hover:border-[#C9A84C] shadow-[0_12px_30px_-8px_rgba(44,24,16,0.55)] hover:shadow-[0_16px_38px_-8px_rgba(201,168,76,0.45)] transition-all duration-300 hover:-translate-y-1"
+      >
+        <span className="w-8 h-8 rounded-full bg-[#C9A84C] text-[#2C1810] flex items-center justify-center flex-shrink-0 shadow-inner">
+          <FileText size={16} />
+        </span>
+        <span className="flex flex-col leading-tight">
+          <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#E6C973]">
+            {t('E-Katalog 2026', '2026 E-Catalog')}
+          </span>
+          <span className="text-[11px] font-bold flex items-center gap-1">
+            {t('Unduh PDF', 'Open PDF')} <ExternalLink size={10} />
+          </span>
+        </span>
+      </a>
 
     </div>
   );
