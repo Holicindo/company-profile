@@ -12,7 +12,7 @@ interface BilingualInputProps {
   placeholderEn?: string;
 }
 
-const FONT_SIZES = ['12px', '14px', '16px', '20px', '24px', '32px', '40px'];
+const FONT_SIZES = ['12px', '14px', '16px', '20px', '24px', '32px', '40px', '48px', '56px', '64px'];
 
 export function BilingualInput({
   label,
@@ -62,25 +62,23 @@ export function BilingualInput({
   const applyFontSize = (lang: 'id' | 'en', size: string) => {
     const el = lang === 'id' ? idRef.current : enRef.current;
     if (!el) return;
-    el.focus();
 
-    const sel = window.getSelection();
-    if (sel && sel.rangeCount > 0 && !sel.isCollapsed && el.contains(sel.anchorNode)) {
-      document.execCommand('fontSize', false, '7');
-      const fontEls = el.querySelectorAll('font[size="7"]');
-      fontEls.forEach((fontEl) => {
-        const span = document.createElement('span');
-        span.style.fontSize = size;
-        span.innerHTML = fontEl.innerHTML;
-        fontEl.replaceWith(span);
-      });
-    } else {
+    // Strip any existing inline font-size so the new size always applies cleanly to the whole text
+    el.querySelectorAll<HTMLElement>('[style*="font-size"]').forEach((node) => {
+      node.style.fontSize = '';
+      if (!node.getAttribute('style')?.trim()) node.removeAttribute('style');
+    });
+    el.querySelectorAll('font[size]').forEach((fontEl) => {
       const span = document.createElement('span');
-      span.style.fontSize = size;
-      span.innerHTML = el.innerHTML || '';
-      el.innerHTML = '';
-      el.appendChild(span);
-    }
+      span.innerHTML = fontEl.innerHTML;
+      fontEl.replaceWith(span);
+    });
+
+    const span = document.createElement('span');
+    span.style.fontSize = size;
+    span.innerHTML = el.innerHTML || '';
+    el.innerHTML = '';
+    el.appendChild(span);
 
     setActiveSize((prev) => ({ ...prev, [lang]: size }));
     setOpenSizeMenu(null);
