@@ -3,126 +3,270 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
-import { Building2, ChevronRight } from 'lucide-react';
-import { ProjectGallery } from '@/components/projects/ProjectGallery';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Building2,
+  ExternalLink,
+  FileText,
+} from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
-
-
-export function ProjectsView({ data, page }: { data: any; page: number }) {
+export function ProjectsView({ data }: { data: any; page: number }) {
   const { t } = useLanguage();
+  const items: any[] = data?.items || [];
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const heroSlides = [
-    '/images/experiences/hero_experiences_(1).png',
-    '/images/experiences/hero_experiences_(2).png',
-    '/images/experiences/hero_experiences_(3).png',
-    '/images/experiences/hero_experiences_(4).png',
-    '/images/experiences/hero_experiences_(5).png',
-  ];
-
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const safeIdx = items.length ? activeIdx % items.length : 0;
+  const active = items[safeIdx] || null;
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 6500);
-    return () => clearInterval(interval);
-  }, []);
+    if (isPaused || items.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % items.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [isPaused, items.length]);
+
+  const handlePrev = () => {
+    if (!items.length) return;
+    setActiveIdx((prev) => (prev - 1 + items.length) % items.length);
+  };
+
+  const handleNext = () => {
+    if (!items.length) return;
+    setActiveIdx((prev) => (prev + 1) % items.length);
+  };
 
   return (
-    <div className="min-h-screen bg-white font-sans text-neutral-900">
+    <div
+      className="relative text-neutral-900 overflow-hidden flex flex-col justify-start pt-5 pb-10 sm:pt-8 sm:pb-12"
+      style={{
+        background: 'linear-gradient(180deg, #ECE0CE 0%, #F6F0E6 22%, #FAF9F6 52%)',
+      }}
+    >
+      <div className="relative w-full">
+        {/* ── TOP EDITORIAL HEADING ── */}
+        <div className="container-wide text-center mb-8 sm:mb-12">
+          <p className="text-[#C9A84C] text-[10px] sm:text-xs font-black uppercase tracking-[0.25em] mb-2">
+            {t('PROJECT EXPERIENCES', 'PROJECT EXPERIENCES')}
+          </p>
+          <h1 className="text-2xl sm:text-4xl lg:text-[48px] font-bold tracking-tight leading-[1.1] text-[#1D1008]">
+            {t('Portofolio Instalasi Mesin', 'Machine Installation')}
+            <br />
+            {t('Holicindo.', 'Portfolio.')}
+          </h1>
+        </div>
 
-      {/* ── Hero Slideshow — min-h on mobile, natural on desktop ── */}
-      <div className="relative text-white overflow-hidden min-h-[260px] sm:min-h-0 bg-neutral-900">
-
-        {/* Ghost spacer: hidden on mobile, normal flow on desktop to give natural height */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={heroSlides[0]}
-          alt=""
-          aria-hidden
-          className="hidden sm:block"
-          style={{ width: '100%', visibility: 'hidden' }}
-        />
-
-        {/* Slides — absolutely fill the container */}
-        <div className="absolute inset-0">
-          {heroSlides.map((slide, index) => (
+        {/* ── 3D CONCAVE CURVED CORRIDOR GALLERY ── */}
+        {items.length > 0 ? (
+          <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            className="relative w-full"
+          >
             <div
-              key={index}
-              className="absolute inset-0 transition-opacity duration-1000"
-              style={{ opacity: index === currentSlide ? 1 : 0 }}
+              className="relative w-full h-[230px] sm:h-[420px] lg:h-[460px] pb-12 sm:pb-20 flex items-center justify-center overflow-x-clip overflow-y-visible"
+              style={{ perspective: '1200px' }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={slide}
-                alt={`Pengalaman Proyek Holicindo ${index + 1}`}
-                decoding="async"
-                loading={index === 0 ? 'eager' : 'lazy'}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  display: 'block',
-                  objectFit: 'cover',
-                  imageRendering: 'auto',
-                }}
-              />
+              {items.map((p, idx) => {
+                const total = items.length;
+                let offset = idx - safeIdx;
+                if (offset > total / 2) offset -= total;
+                if (offset < -total / 2) offset += total;
+
+                const abs = Math.abs(offset);
+                const isHidden = abs > 4;
+                const isCenter = offset === 0;
+                const clamped = Math.max(-5, Math.min(5, offset));
+
+                // Tight edge-to-edge concave corridor (fills left & right completely)
+                const translateX =
+                  clamped === 0
+                    ? 0
+                    : Math.sign(clamped) *
+                      (abs === 1
+                        ? 88
+                        : abs === 2
+                        ? 158
+                        : abs === 3
+                        ? 222
+                        : abs === 4
+                        ? 282
+                        : 342);
+                const translateZ = isCenter
+                  ? 150
+                  : abs === 1
+                  ? -40
+                  : abs === 2
+                  ? 10
+                  : abs === 3
+                  ? 70
+                  : 125;
+                const rotateY = clamped * -19;
+                const scale = isCenter
+                  ? 1.4
+                  : abs === 1
+                  ? 0.84
+                  : abs === 2
+                  ? 0.94
+                  : abs === 3
+                  ? 1.08
+                  : 1.2;
+                const opacity = isHidden
+                  ? 0
+                  : isCenter
+                  ? 1
+                  : abs === 1
+                  ? 0.92
+                  : abs === 2
+                  ? 0.86
+                  : abs === 3
+                  ? 0.8
+                  : 0.72;
+                const zIndex = isHidden ? 0 : isCenter ? 60 : 50 - abs * 5;
+
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => {
+                      if (!isCenter && !isHidden) setActiveIdx(idx);
+                    }}
+                    aria-label={p.title}
+                    className={`absolute w-[38vw] max-w-[145px] sm:max-w-none sm:w-[250px] lg:w-[270px] aspect-[5/4] rounded-[18px] sm:rounded-[28px] overflow-hidden border bg-black shadow-none focus:outline-none ${
+                      isCenter
+                        ? 'border-2 border-[#C9A84C] cursor-default'
+                        : 'border-black/40 cursor-pointer'
+                    }`}
+                    style={{
+                      transform: `translate3d(${translateX}%, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
+                      opacity,
+                      zIndex,
+                      pointerEvents: isHidden ? 'none' : 'auto',
+                      willChange: 'transform, opacity',
+                      backfaceVisibility: 'hidden',
+                      WebkitBackfaceVisibility: 'hidden',
+                      WebkitBoxReflect:
+                        'below 8px linear-gradient(transparent 58%, rgba(255,255,255,0.28))',
+                      transition: isHidden
+                        ? 'none'
+                        : 'transform 850ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    }}
+                  >
+                    {p.imageUrl ? (
+                      <Image
+                        src={p.imageUrl}
+                        alt={p.title}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 640px) 60vw, 360px"
+                        unoptimized
+                        loading="eager"
+                        priority={abs <= 1}
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-[#2C1810] flex items-center justify-center">
+                        <Building2 size={40} className="text-white/25" />
+                      </div>
+                    )}
+                    <div
+                      className={`absolute inset-0 transition-opacity duration-500 ${
+                        isCenter
+                          ? 'bg-gradient-to-t from-black/70 via-transparent to-transparent'
+                          : 'bg-black/20'
+                      }`}
+                    />
+                    {isCenter && (
+                      <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 text-left">
+                        <p className="text-[#F5D778] text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] truncate">
+                          {p.clientName || t('Instalasi Komersial', 'Commercial')}
+                        </p>
+                        <p className="text-white text-xs sm:text-base font-bold truncate leading-snug">
+                          {p.title}
+                        </p>
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
             </div>
-          ))}
 
-          {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/25" />
-
-          {/* Centered content */}
-          <div className="absolute inset-0 flex items-center justify-center z-10 px-4 sm:px-6">
-            <div className="text-center max-w-4xl">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 bg-black/45 backdrop-blur-sm border border-white/20 rounded-full text-[8px] sm:text-xs font-bold uppercase tracking-[0.2em] text-white/90 mb-2 sm:mb-4 shadow-sm">
-                Project Experiences
-              </div>
-              <h1 className="text-xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-2 sm:mb-6 leading-tight sm:leading-[1.1] drop-shadow-lg text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-200 via-neutral-400 to-white animate-shimmer-text">
-                {t('Portofolio Instalasi Mesin', 'Machine Installation Portfolio')}
-              </h1>
-              <p className="text-white/85 text-xs sm:text-lg md:text-xl font-normal leading-relaxed drop-shadow-md max-w-xl mx-auto">
+            {/* ── BOTTOM SUBTITLE + CONTROLS + CTA ── */}
+            <div className="container-wide text-center mt-8 sm:mt-14 max-w-xl mx-auto px-4">
+              <p className="text-neutral-700 text-[10px] sm:text-sm leading-relaxed mb-3 sm:mb-4 max-w-[260px] sm:max-w-lg mx-auto">
                 {t(
                   'Jejak keberhasilan instalasi mesin kami yang telah dipercaya oleh ratusan pelaku industri F&B dan HORECA di Indonesia.',
                   'The track record of our successful machine installations, trusted by hundreds of F&B and HORECA industry players in Indonesia.'
                 )}
               </p>
+
+              <div className="inline-flex items-center gap-1.5 sm:gap-3 px-1.5 py-1.5 sm:px-2.5 sm:py-2 rounded-full bg-white border-[1.5px] sm:border-2 border-[#C9A84C]/85 shadow-[0_8px_24px_-10px_rgba(201,168,76,0.45)] animate-pulse-subtle">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label={t('Sebelumnya', 'Previous')}
+                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#EFE6D5] border border-[#C9A84C]/50 hover:bg-[#1D1008] hover:text-[#F5D778] hover:border-[#1D1008] text-[#1D1008] flex items-center justify-center transition-colors shadow-sm"
+                >
+                  <ArrowLeft size={13} strokeWidth={2.2} className="sm:w-4 sm:h-4" />
+                </button>
+
+                <span className="text-[10px] sm:text-xs font-bold text-[#1D1008] px-1.5 sm:px-2 tabular-nums">
+                  {String(safeIdx + 1).padStart(2, '0')}
+                  <span className="text-neutral-400 font-normal">
+                    {' '}
+                    / {String(items.length).padStart(2, '0')}
+                  </span>
+                </span>
+
+                {active && (
+                  <Link
+                    href={`/projects/${active.slug}`}
+                    className="inline-flex items-center gap-1 sm:gap-1.5 px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full bg-[#1D1008] hover:bg-[#C9A84C] text-[#F5D778] hover:text-[#1D1008] text-[9px] sm:text-[11px] font-bold uppercase tracking-widest transition-colors shadow-sm"
+                  >
+                    {t('Lihat Detail', 'View Details')}
+                    <ArrowRight size={11} className="sm:w-[13px] sm:h-[13px]" />
+                  </Link>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label={t('Berikutnya', 'Next')}
+                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#EFE6D5] border border-[#C9A84C]/50 hover:bg-[#1D1008] hover:text-[#F5D778] hover:border-[#1D1008] text-[#1D1008] flex items-center justify-center transition-colors shadow-sm"
+                >
+                  <ArrowRight size={13} strokeWidth={2.2} className="sm:w-4 sm:h-4" />
+                </button>
+              </div>
+
+              {/* Compact Inline E-Katalog PDF Link (no bulky floating overlay) */}
+              <div className="mt-4">
+                <a
+                  href="/catalogue-showcase-2026.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('Unduh E-Katalog PDF 2026', 'Download 2026 E-Catalog PDF')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#2C1810] text-[#2C1810] hover:text-[#F5D778] border border-[#C9A84C]/60 hover:border-[#2C1810] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shadow-sm transition-colors"
+                >
+                  <FileText size={12} />
+                  {t('E-Katalog 2026 (PDF)', '2026 E-Catalog (PDF)')}
+                  <ExternalLink size={10} />
+                </a>
+              </div>
             </div>
           </div>
-
-          {/* Slide dots */}
-          <div className="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 flex gap-1.5 sm:gap-2 z-10">
-            {heroSlides.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentSlide(index)}
-                className="h-1 sm:h-[5px] rounded-full transition-all duration-300 cursor-pointer"
-                style={{
-                  width: index === currentSlide ? '20px' : '5px',
-                  backgroundColor: index === currentSlide ? 'rgba(255,255,255,1)' : 'rgba(255,255,255,0.45)',
-                }}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ── Album Showcase & Gallery Section ── */}
-      <div className="container-wide py-6 sm:py-12 md:py-16">
-        {data.items.length > 0 ? (
-          <ProjectGallery projects={data.items} />
         ) : (
-          <div className="text-center py-24 bg-[#F4F8F9] border border-neutral-200">
-            <Building2 size={40} className="text-neutral-400 mx-auto mb-4" />
-            <p className="text-neutral-600 font-medium text-lg">
-              {t('Belum ada portofolio proyek yang ditampilkan.', 'No project portfolio displayed yet.')}
-            </p>
+          <div className="container-wide">
+            <div className="text-center py-24 bg-white border border-neutral-200 rounded-3xl">
+              <Building2 size={40} className="text-neutral-400 mx-auto mb-4" />
+              <p className="text-neutral-600 font-medium text-lg">
+                {t('Belum ada portofolio proyek yang ditampilkan.', 'No project portfolio displayed yet.')}
+              </p>
+            </div>
           </div>
         )}
       </div>
-
     </div>
   );
 }
