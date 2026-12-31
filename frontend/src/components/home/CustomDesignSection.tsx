@@ -29,25 +29,48 @@ export function CustomDesignSection({ initialData }: CustomDesignSectionProps) {
   const repeatedItems = [...marqueeItems, ...marqueeItems];
 
   return (
-    <section className="py-8 sm:py-16 bg-gradient-to-b from-white via-[#F3F2EE] to-white relative overflow-hidden">
+    <section className="pt-4 pb-8 sm:pt-8 sm:pb-16 bg-gradient-to-b from-white via-[#F3F2EE] to-white relative overflow-hidden">
+      {/* Keep CMS inline font-size on desktop, but override to compact responsive sizes on mobile */}
+      <style>{`
+        @media (max-width: 639px) {
+          .custom-design-eyebrow,
+          .custom-design-eyebrow span {
+            font-size: 13px !important;
+            line-height: 1.25 !important;
+          }
+          .custom-design-title,
+          .custom-design-title span {
+            font-size: clamp(16px, 5vw, 22px) !important;
+            line-height: 1.25 !important;
+            white-space: nowrap;
+          }
+          .custom-design-subtitle,
+          .custom-design-subtitle span {
+            font-size: 12px !important;
+            line-height: 1.45 !important;
+            white-space: normal;
+          }
+        }
+      `}</style>
       <div className="container-wide relative z-10 flex flex-col items-center text-center">
-        {/* Eyebrow Text - Larger Bold Gold */}
+        {/* Eyebrow Text - Larger Bold Gold, Tight Top & Bottom Spacing */}
         <p
-          className="text-xs sm:text-base lg:text-lg font-black uppercase tracking-[0.25em] text-[#C9A84C] mb-2 sm:mb-4"
+          className="custom-design-eyebrow text-sm sm:text-xl lg:text-2xl font-black uppercase tracking-[0.25em] text-[#C9A84C] mb-1 sm:mb-2"
           dangerouslySetInnerHTML={{
             __html: t(initialData?.eyebrowId || 'CUSTOM DESIGN UNIT', initialData?.eyebrowEn || 'CUSTOM DESIGN UNIT'),
           }}
         />
 
         {/* Split-Tone Editorial Headline */}
-        <h2 className="max-w-4xl text-lg sm:text-4xl lg:text-[44px] font-medium leading-[1.28] tracking-tight text-neutral-900 mb-4 sm:mb-10">
+        <h2 className="max-w-4xl text-xl sm:text-5xl lg:text-[52px] font-medium leading-[1.22] tracking-tight text-neutral-900 mb-4 sm:mb-8">
           <span
+            className="custom-design-title block"
             dangerouslySetInnerHTML={{
               __html: t(initialData?.titleId || 'Desain & dimensi custom untuk', initialData?.titleEn || 'Custom design & dimensions for').trim(),
             }}
           />
           <span
-            className="block text-neutral-400"
+            className="custom-design-subtitle block text-neutral-400"
             dangerouslySetInnerHTML={{
               __html: t(
                 initialData?.subtitleId || 'showcase, chiller, dan bar system yang presisi sesuai outlet Anda.',

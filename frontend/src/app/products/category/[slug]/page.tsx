@@ -26,7 +26,7 @@ const CATEGORY_MAP: Record<string, CategoryInfo> = {
       'Pencahayaan LED premium untuk tampilan produk lebih menggugah',
       'Kontrol suhu digital presisi & hemat energi',
     ],
-    waTemplate: 'Halo Holicindo, saya ingin konsultasi dan minta penawaran terkait *Display Systems (Showcase)*.',
+    waTemplate: 'Halo Holicindo, saya ingin konsultasi terkait *Display Systems (Showcase)*.',
     apiCategorySlug: 'showcase',
   },
   refrigerator: {
@@ -40,7 +40,7 @@ const CATEGORY_MAP: Record<string, CategoryInfo> = {
       'Material stainless steel3D Orbital Showcase di halaman Beranda/Katalog mudah dibersihkan',
       'Efisiensi listrik optimal untuk operasional 24 jam',
     ],
-    waTemplate: 'Halo Holicindo, saya ingin konsultasi dan minta penawaran terkait *Commercial Refrigeration*.',
+    waTemplate: 'Halo Holicindo, saya ingin konsultasi  terkait *Commercial Refrigeration*.',
     apiCategorySlug: 'refrigerator',
   },
   'bar-system': {
@@ -54,7 +54,7 @@ const CATEGORY_MAP: Record<string, CategoryInfo> = {
       'Konstruksi kokoh dan higienis untuk area basah',
       'Dapat disesuaikan (custom) dengan ukuran outlet Anda',
     ],
-    waTemplate: 'Halo Holicindo, saya ingin konsultasi dan minta penawaran terkait *Bar Systems*.',
+    waTemplate: 'Halo Holicindo, saya ingin konsultasi terkait *Bar Systems*.',
     apiCategorySlug: 'bar-system',
   },
   icemaker: {
@@ -68,7 +68,7 @@ const CATEGORY_MAP: Record<string, CategoryInfo> = {
       'Sistem filtrasi higienis menghasilkan es kristal jernih',
       'Desain kompak dengan perawatan yang mudah',
     ],
-    waTemplate: 'Halo Holicindo, saya ingin konsultasi dan minta penawaran terkait *Ice Machine*.',
+    waTemplate: 'Halo Holicindo, saya ingin konsultasi  terkait *Ice Machine*.',
     apiCategorySlug: 'icemaker',
   },
 };
@@ -92,7 +92,7 @@ function getCategoryInfo(slug: string): CategoryInfo {
       'Garansi resmi & dukungan teknisi berpengalaman',
       'Tersedia opsi dimensi dan spesifikasi sesuai kebutuhan',
     ],
-    waTemplate: `Halo Holicindo, saya ingin konsultasi dan minta penawaran terkait *${formatted}*.`,
+    waTemplate: `Halo Holicindo, saya ingin konsultasi terkait *${formatted}*.`,
     apiCategorySlug: slug,
   };
 }
