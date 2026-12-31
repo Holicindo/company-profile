@@ -41,18 +41,18 @@ export function ProjectsView({ data }: { data: any; page: number }) {
 
   return (
     <div
-      className="relative text-neutral-900 overflow-hidden flex flex-col justify-start pt-5 pb-10 sm:pt-8 sm:pb-12"
+      className="relative text-neutral-900 overflow-hidden flex flex-col justify-start pt-4 pb-6 sm:pt-5 sm:pb-6"
       style={{
         background: 'linear-gradient(180deg, #ECE0CE 0%, #F6F0E6 22%, #FAF9F6 52%)',
       }}
     >
       <div className="relative w-full">
         {/* ── TOP EDITORIAL HEADING ── */}
-        <div className="container-wide text-center mb-8 sm:mb-12">
-          <p className="text-[#C9A84C] text-[10px] sm:text-xs font-black uppercase tracking-[0.25em] mb-2">
+        <div className="container-wide text-center mb-4 sm:mb-5">
+          <p className="text-[#C9A84C] text-[10px] sm:text-[11px] font-black uppercase tracking-[0.25em] mb-1">
             {t('PROJECT EXPERIENCES', 'PROJECT EXPERIENCES')}
           </p>
-          <h1 className="text-2xl sm:text-4xl lg:text-[48px] font-bold tracking-tight leading-[1.1] text-[#1D1008]">
+          <h1 className="text-2xl sm:text-3xl lg:text-[38px] font-bold tracking-tight leading-[1.08] text-[#1D1008]">
             {t('Portofolio Instalasi Mesin', 'Machine Installation')}
             <br />
             {t('Holicindo.', 'Portfolio.')}
@@ -67,7 +67,7 @@ export function ProjectsView({ data }: { data: any; page: number }) {
             className="relative w-full"
           >
             <div
-              className="relative w-full h-[230px] sm:h-[420px] lg:h-[460px] pb-12 sm:pb-20 flex items-center justify-center overflow-x-clip overflow-y-visible"
+              className="relative w-full h-[230px] sm:h-[320px] lg:h-[330px] pb-10 sm:pb-14 flex items-center justify-center overflow-x-clip overflow-y-visible"
               style={{ perspective: '1200px' }}
             >
               {items.map((p, idx) => {
@@ -135,7 +135,7 @@ export function ProjectsView({ data }: { data: any; page: number }) {
                       if (!isCenter && !isHidden) setActiveIdx(idx);
                     }}
                     aria-label={p.title}
-                    className={`absolute w-[38vw] max-w-[145px] sm:max-w-none sm:w-[250px] lg:w-[270px] aspect-[5/4] rounded-[18px] sm:rounded-[28px] overflow-hidden border bg-black shadow-none focus:outline-none ${
+                    className={`absolute w-[38vw] max-w-[145px] sm:max-w-none sm:w-[205px] lg:w-[215px] aspect-[5/4] rounded-[18px] sm:rounded-[26px] overflow-hidden border bg-black shadow-none focus:outline-none ${
                       isCenter
                         ? 'border-2 border-[#C9A84C] cursor-default'
                         : 'border-black/40 cursor-pointer'
@@ -194,8 +194,8 @@ export function ProjectsView({ data }: { data: any; page: number }) {
             </div>
 
             {/* ── BOTTOM SUBTITLE + CONTROLS + CTA ── */}
-            <div className="container-wide text-center mt-8 sm:mt-14 max-w-xl mx-auto px-4">
-              <p className="text-neutral-700 text-[10px] sm:text-sm leading-relaxed mb-3 sm:mb-4 max-w-[260px] sm:max-w-lg mx-auto">
+            <div className="container-wide text-center mt-2 sm:mt-4 max-w-xl mx-auto px-4">
+              <p className="text-neutral-700 text-[10px] sm:text-xs leading-relaxed mb-2.5 sm:mb-3 max-w-[260px] sm:max-w-lg mx-auto">
                 {t(
                   'Jejak keberhasilan instalasi mesin kami yang telah dipercaya oleh ratusan pelaku industri F&B dan HORECA di Indonesia.',
                   'The track record of our successful machine installations, trusted by hundreds of F&B and HORECA industry players in Indonesia.'
@@ -241,7 +241,7 @@ export function ProjectsView({ data }: { data: any; page: number }) {
               </div>
 
               {/* Compact Inline E-Katalog PDF Link (no bulky floating overlay) */}
-              <div className="mt-4">
+              <div className="mt-2.5 sm:mt-3">
                 <a
                   href="/catalogue-showcase-2026.pdf"
                   target="_blank"
